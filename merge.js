@@ -13,3 +13,7 @@ function combine(out,remote){
   }
  }
 }
+
+const colors=['#11594e','#364780','#78426c','#914123','#295976','#47532a'],icons=['🛒','🏡','📚','🗓️','💼','⭐','🎯','🧰','✈️','📝','🌱','🍽️']
+function hue(l){return colors.includes(l.tint)?l.tint:colors[0]}
+function icon(l){return icons.includes(l.icon)?l.icon:({'Courses':'🛒','École':'📚','Maison':'🏡'}[l.name]||'📝')}
