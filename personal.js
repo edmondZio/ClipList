@@ -125,7 +125,7 @@ const personalDrive=(()=>{
   let delay=90000
   try{
    await queue
-   const rev=revision
+   let rev=revision
    const data=await driveRead(token,abort.signal,feedback,webState?.account)
    if(failed||pending||revision!==rev||$('box').open||dragging){feedback('Reprise après modification…');delay=4000;return}
    if(!data.count)throw Error('Aucune réplique ClipList. Vérifie le compte et la synchro native.')
@@ -136,6 +136,9 @@ const personalDrive=(()=>{
    if(!first&&!discard){
     if(webState.file&&data.files.get(webState.file)!=='clip-'+webState.device+'.json')throw Error('Réplique Web absente. Copie conservée.')
     if(Object.keys(webState.records).some(id=>!data.records[id]))throw Error('Instantané incomplet. Copie locale conservée.')
+    mergeChanges(records)
+    await Pieces.flush();rev=revision
+    if(failed||pending||$('box').open||dragging){delay=4000;return}
     const {out,modified}=mergeChanges(records)
     if(modified){
      if(!navigator.locks)throw Error('Écriture indisponible sur ce navigateur sans verrou inter-onglets.')
@@ -168,7 +171,7 @@ const personalDrive=(()=>{
   if(busy||failed)return
   if(dirty()){feedback('Modifications non envoyées. Exporte-les avant de déconnecter.');backup();if(!confirm('Une copie a été proposée. Abandonner les modifications Web non envoyées ?'))return}
   if(!confirm('Retirer les listes Google de ce navigateur ? Les listes Drive et locales restent intactes.'))return
-  clearTimeout(timer);token='';activeSession=false;await queue
+  clearTimeout(timer);token='';activeSession=false;await queue;await Pieces.clearCache()
   const tx=db.transaction('states','readwrite');tx.objectStore('states').clear()
   tx.oncomplete=()=>location.replace('./');tx.onabort=()=>location.reload()
  }
@@ -185,7 +188,27 @@ const personalDrive=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&live())schedule(2000)})
   window.addEventListener('pagehide',()=>{token='';clearTimeout(timer)})
  }
- return {start,plan}
+ async function transfer(a,body){
+  if(!live()||!webState)throw Error('Reconnecte Google Drive.')
+  const endpoint=body?'upload/drive/v3/files?uploadType=multipart&fields=id':'drive/v3/files/'+encodeURIComponent(a.id)+'?alt=media'
+  const headers={Authorization:'Bearer '+token}
+  if(body)headers['Content-Type']='multipart/related; boundary='+boundary
+  const r=await fetch('https://www.googleapis.com/'+endpoint,{headers,method:body?'POST':'GET',body,credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(60000)})
+  if(r.status===401)token=''
+  if(!r.ok)throw Error(r.status+' · Échec de transfert. Réessaie.')
+  if(body)return (await r.json()).id
+  const stream=r.body.getReader(),chunks=[]
+  let total=0
+  for(;;){
+   const {done,value}=await stream.read()
+   if(done)break
+   total+=value.length
+   if(total>a.size){await stream.cancel();throw Error('Taille inattendue')}
+   chunks.push(value)
+  }
+  return new Blob(chunks)
+ }
+ return {start,plan,transfer}
 })()
 function personalStart(){personalDrive.start()}
 function planSync(){personalDrive.plan()}

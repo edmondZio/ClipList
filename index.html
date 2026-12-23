@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset=utf-8><link rel="manifest" href="./manifest.webmanifest"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="192.png"><meta name=viewport content="width=device-width, initial-scale=1"><meta name=theme-color content="#11594e"><title>ClipList • Mes listes</title>
+<!doctype html><html lang="fr"><meta charset=utf-8><link rel="manifest" href="./manifest.webmanifest"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="192.png"><meta name=viewport content="width=device-width, initial-scale=1"><meta name=theme-color content="#11594e"><title>ClipList • Mes listes</title>
 <style>
 *{box-sizing:border-box}body{--paper:white;--bg:#f4f6f2;--ink:#172e2b;--mut:#576e68;--line:#dfe6df;--wash:#dfefe6;--green:#11594e;margin:auto;max-width:1150px;padding:0 4%;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 body.dark{color-scheme:dark;--paper:#203530;--bg:#122521;--ink:#f3fff8;--line:#39554d;--mut:#b1cbc3;--wash:#345549;--green:#227969}
@@ -12,6 +12,7 @@ h1,h2{margin:0;letter-spacing:-.7px;overflow-wrap:anywhere}h1{font-size:30px}art
 [hidden]{display:none!important}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:5px}.dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(660px,100%);background:var(--wash,#eee);padding:10px;box-shadow:0 -6px 26px #0003;z-index:10}.tiles button{font-size:14px;padding:5px}.aim{background:#c9f46a!important;color:#16382d!important}.task .grip{cursor:grab;touch-action:none;user-select:none;font-size:23px;padding:2px;min-width:33px}.summary progress{background:#889a9744}.summary progress::-webkit-progress-value{background:#39a578}.steps{margin:-3px 4px 12px 25px}.steps .summary{font-size:14px;width:100%;text-align:left}.summary progress{width:38%;height:8px;margin:0 6px;vertical-align:middle;accent-color:#24967a}.steps label{padding:7px;overflow-wrap:anywhere}.steps input:checked+span{text-decoration:line-through;opacity:.65}#children input.grow{min-width:0;width:60%}#more,#listName,#kind{display:block;width:100%;margin:8px 0}.tiles button{overflow-wrap:anywhere}@media(max-height:500px){.dock{grid-template-columns:repeat(4,1fr)}.dock button{font-size:11px;min-height:32px}}#theme{min-width:40px;font-size:21px;line-height:1}.star{color:#915c00}.dark .star{color:#ffdc76}#searchBar label{padding-top:8px}#destination{margin:8px 0}#destination select{max-width:100%}#destination label{min-width:0}#dates button{font-size:13px;padding:7px}.dark input::placeholder,.dark textarea::placeholder{color:#b6cdc6;opacity:1}.dark .entry input[type=checkbox]:not(:checked){outline:1px solid #a9c7bc;outline-offset:-2px}.entry .grow{overflow-wrap:anywhere}dialog footer{position:sticky;bottom:0;background:var(--bg);z-index:1;padding:8px 0}
 @media(max-width:730px){header{padding:9px 0;gap:6px;margin-bottom:7px}aside{margin-bottom:7px}body:not(.big) article{padding:12px 15px;border-radius:17px}body:not(.big) h1{font-size:23px}#bar{margin:5px 0 8px}article #count{font-size:14px}#count+progress{display:block}main>div>section{margin:10px 0}#syncTime{font-size:12px}#theme{min-width:36px}header strong{font-size:17px}header svg{width:32px;height:32px}#searchBar{margin:6px 0}.entry small{font-size:12px}}
 #agendaBox{display:flex;align-items:center;gap:12px;margin:12px 0 0;color:var(--mut);font-size:14px}#agendaDest{flex:1;min-width:0;padding:7px}.entry .star{font-size:18px}.calendar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0}.calendar label{min-width:0;font-size:14px}.calendar select{font-size:14px;padding:8px}.calendar small,#week{grid-column:1/-1}#week{display:flex;justify-content:space-between}#week label{display:grid;justify-items:center;gap:4px}#week input{margin:0;width:22px;height:22px}.tab18{touch-action:none;user-select:none;cursor:grab}.tab18.moving{opacity:.55}.tab18.drop18{box-shadow:inset 0 0 0 3px #79b745;background:var(--wash)}#permissionState{display:block;color:var(--mut)}
+#drop110,.pieceRow{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;overflow-wrap:anywhere}#drop110{border-style:dashed;text-align:center}#drop110 .row{justify-content:center;margin:10px auto}.pieceRow b,.pieceRow small{display:block;margin-bottom:8px}.pieceRow button,.clipBtn{padding:7px;margin:2px;font-size:14px}.clipBtn{display:inline-flex;align-items:center;gap:3px;min-height:40px}.pieceName{overflow-wrap:anywhere}#preview110 img{max-width:100%;max-height:45vh;object-fit:contain}#linkForm110 input{width:100%;margin-bottom:6px}#msg110{color:inherit} @media(max-width:450px){.entry{gap:3px}.entry button.grow{min-width:0;overflow-wrap:anywhere}.entry .clipBtn{padding:4px}}
 #bar19{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px}#bar19 button{font-size:14px;padding:6px 12px}dialog a{color:inherit}dialog::backdrop{background:#10241eda}
 .choice{display:block;text-decoration:none;padding:14px;border:1px solid var(--line);border-radius:12px;margin:17px 0 6px;font-weight:650}#choices .primary{color:#18342a}#personalBar:not([hidden]){display:flex;gap:6px;align-items:center;flex-wrap:wrap}#feedback{flex:1;min-width:120px;overflow-wrap:anywhere;font-size:14px}#personalBar button{font-size:13px}#bar19{flex-wrap:wrap}#storage19{flex:1;min-width:120px}footer#webfoot{font-size:12px;color:var(--mut);margin:32px 0}
 </style>
@@ -30,11 +31,12 @@ h1,h2{margin:0;letter-spacing:-.7px;overflow-wrap:anywhere}h1{font-size:30px}art
 <label hidden id=agendaBox>Ajouter dans <select id=agendaDest></select></label><section><input class=grow id=quick placeholder="Ajouter une tâche…" maxlength=2000><button onclick="add()" aria-label="Ajouter">＋</button><button onclick="toggleSearch()" aria-label="Rechercher">Chercher</button></section>
 <div id=searchBar hidden><input type=search id=find placeholder="Chercher dans la liste" oninput="draw()" style="width:100%"><label class=row><input type=checkbox id=allLists onchange="draw()">Toutes les listes</label></div>
 <div class="row wrap toolbar"><button id=group onclick="change(()=>current.group=current.group==='yes'?'no':'yes')">Par rayon</button><button id=sort onclick="arrange()">Ordre</button><small id=syncTime></small></div><div id=items></div><section id=actions></section></div></main>
-<footer id="webfoot">ClipList 1.9 · Aperçu 05 · <span id="status"></span></footer><dialog id=box></dialog><div role=status id=msg></div>
+<footer id="webfoot">ClipList 1.10 · Bêta 01 · <span id="status"></span></footer><dialog id=box></dialog><div role=status id=msg></div>
 <script>
 const phone=null,win=null,native=false
 function send(op,data=''){let v=JSON.stringify({op,data});if(phone)phone.post(v);else win.postMessage(v)}
 function receive({op,data}){
+if(op==='picked110'){Pieces.receive(JSON.parse(data));return}
 platformMessage(op,data)
 if(op==='mini')quickMode(data==='1')
 if(op==='pin')$('pin').textContent=data==='1'?'Détacher':'Épingler'
@@ -305,7 +307,7 @@ function draw(){
  function row(x){
  let {t,i,l}=x,j=shown.indexOf(x),late=t.due&&(t.due.slice(0,10)<day()||t.due.length>10&&new Date(t.due)<new Date())
  let tags=[t.rule?'↻ '+(periods[t.rule]||'Jours choisis'):'',t.lead?'◷ '+(leads[t.lead]||''):'',(agenda||globalSearch)?esc(l.name):'',t.due?(late&&!t.done?'En retard · ':'')+esc(dueName(t.due)):''].filter(Boolean).join(' · ')
- return '<div class="task entry" data-j="'+j+'" '+(!agenda&&!big&&!grouped&&!q?'draggable=true ondragstart="drag='+i+'" ondragover="event.preventDefault()" ondrop="event.preventDefault();move(drag,'+i+')"':'')+'>'+(grouped&&!t.done?'<button class=grip title="Changer de rayon" onpointerdown="grab(event,'+j+')" onclick="if(event.detail===0)choose('+j+')">⠿</button>':'')+'<input type=checkbox aria-label="Cocher" '+(t.done?'checked':'')+' onchange="complete('+j+')"><button class=grow dir=auto onclick="'+(big?'complete':'editRow')+'('+j+')">'+(t.priority==='yes'?'<span class=star title="Prioritaire">★ </span>':'')+esc(t.text)+(tags?'<small class="'+(late&&!t.done?'late':'')+'">'+tags+'</small>':'')+'</button>'+('')+'<button aria-label="Actions" onclick="editRow('+j+')">⋯</button></div>'+details(t,j)
+ return '<div class="task entry" data-j="'+j+'" '+(!agenda&&!big&&!grouped&&!q?'draggable=true ondragstart="drag='+i+'" ondragover="event.preventDefault()" ondrop="event.preventDefault();move(drag,'+i+')"':'')+'>'+(grouped&&!t.done?'<button class=grip title="Changer de rayon" onpointerdown="grab(event,'+j+')" onclick="if(event.detail===0)choose('+j+')">⠿</button>':'')+'<input type=checkbox aria-label="Cocher" '+(t.done?'checked':'')+' onchange="complete('+j+')"><button class=grow dir=auto onclick="'+(big?'complete':'editRow')+'('+j+')">'+(t.priority==='yes'?'<span class=star title="Prioritaire">★ </span>':'')+esc(t.text)+(tags?'<small class="'+(late&&!t.done?'late':'')+'">'+tags+'</small>':'')+'</button>'+Pieces.button(t,j)+'<button aria-label="Actions" onclick="editRow('+j+')">⋯</button></div>'+details(t,j)
  }
  let html='',pending=shown.filter(x=>!x.t.done).sort((a,b)=>Number(b.t.priority==="yes")-Number(a.t.priority==="yes")),done=shown.filter(x=>x.t.done)
  if(grouped){let left=pending.filter(x=>aisle(x.t)===sections.at(-1)[0]).length;if(left)html='<button class=primary onclick="choose(0,true)">Classer rapidement · '+left+'</button>';for(let name of order()){let g=pending.filter(x=>aisle(x.t)===name);if(g.length)html+='<h3 data-aisle="'+esc(name)+'">'+name+' · '+g.length+'</h3>'+g.map(row).join('')}}else html=pending.map(row).join('')
@@ -404,7 +406,7 @@ let n=draft.filter(x=>x.on&&x.text.trim()).length;$('commit').disabled=!n;$('com
 async function share(){let text=current.name+'\n'+current.tasks.filter(t=>!t.done).map(t=>'☐ '+t.text).join('\n')
 if(native)return send('share',text);try{if(navigator.share)return await navigator.share({text});await navigator.clipboard.writeText(text);note('Liste copiée')}catch(e){if(e.name!=='AbortError')modal(head('Copier la liste')+'<textarea rows=8 readonly>'+esc(text)+'</textarea>')}}
 function settings(){settingsBase();options14();deviceOptions()}
-function settingsBase(){modal(head('Options')+'<p>ClipList 1.9 · '+(temporary?'Session temporaire en mémoire.':'Sauvegarde dans ce navigateur.')+' Aucun rappel système sur le Web. Exportez une copie avant de changer de navigateur ou d’effacer ses données.</p><section><button onclick="backup()">Exporter en JSON</button><button onclick="openBackup()">Restaurer un fichier</button><input id=file type=file hidden accept=".json" onchange="restore(this.files[0])"></section><h3>Corbeille</h3>'+(trash.map((l,i)=>'<div class=task><span class=grow>'+esc(l.name)+' · '+l.tasks.length+'<br><small>'+esc(l.tasks[0]?.text||'')+'</small></span><button onclick="recover('+i+')">Restaurer</button></div>').join('')||'<p>La corbeille est vide.</p>')+(trash.length?'<button onclick="purge()">Vider la corbeille</button>':''))}
+function settingsBase(){modal(head('Options')+'<p>ClipList 1.10 · '+(temporary?'Session temporaire en mémoire.':'Sauvegarde dans ce navigateur.')+' Aucun rappel système sur le Web. Exportez une copie avant de changer de navigateur ou d’effacer ses données.</p><section><button onclick="backup()">Exporter en JSON</button><button onclick="openBackup()">Restaurer un fichier</button><input id=file type=file hidden accept=".json" onchange="restore(this.files[0])"></section><h3>Corbeille</h3>'+(trash.map((l,i)=>'<div class=task><span class=grow>'+esc(l.name)+' · '+l.tasks.length+'<br><small>'+esc(l.tasks[0]?.text||'')+'</small></span><button onclick="recover('+i+')">Restaurer</button></div>').join('')||'<p>La corbeille est vide.</p>')+(trash.length?'<button onclick="purge()">Vider la corbeille</button>':''))}
 function purge(){if(confirm('Vider la corbeille locale ? Des copies peuvent rester dans Google Drive.')){trash=[];undoState=null;save();draw();settings()}}
 function recover(i){change(()=>{let l=trash.splice(i,1)[0],parent=lists.find(x=>x.id===l.origin);if(parent)parent.tasks.push(...l.tasks);else{delete l.origin;lists.push(l)}current=parent||l});settings()}
 function backup(){if(native)return send("export",JSON.stringify(state()));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state(),null,2)],{type:'application/json'}));a.download='ClipList-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
@@ -416,7 +418,7 @@ function flat(ls){
  let m={}
  for(let l of ls){
   m['L'+l.id]={name:l.name,...Object.fromEntries(['icon','tint','order','rules','kind'].map(k=>[k,l[k]||'']))}
-  l.tasks.forEach((t,i)=>m['T'+t.id]={text:t.text,done:t.done,parent:l.id,pos:i,rule:t.rule||"",anchor:t.anchor||"",lead:t.lead||"",sound:t.sound||"",due:t.due||"",priority:t.priority||"",aisle:t.aisle||"",...stepFields(t)})
+  l.tasks.forEach((t,i)=>m['T'+t.id]={text:t.text,done:t.done,parent:l.id,pos:i,rule:t.rule||"",anchor:t.anchor||"",lead:t.lead||"",sound:t.sound||"",due:t.due||"",priority:t.priority||"",aisle:t.aisle||"",...stepFields(t),...Pieces.fields(t)})
  }
  return m
 }
@@ -435,7 +437,7 @@ function combine(out,remote){
  for(let [id,fields] of Object.entries(remote.records)){
   if(!/^[LT][\w.-]{1,120}$/.test(id))throw Error('Identifiant invalide')
   let keys=id[0]==='L'?{alive:'boolean',name:'string'}:{alive:'boolean',parent:'string',text:'string',done:'boolean',pos:'number'}
-  let extra=id[0]==='L'?['icon','tint','order','rules','kind']:['due','aisle','priority','rule','anchor','lead','sound',...Object.keys(fields).filter(k=>/^sub_[\w.-]{1,120}$/.test(k))]
+  let extra=id[0]==='L'?['icon','tint','order','rules','kind']:['due','aisle','priority','rule','anchor','lead','sound',...Object.keys(fields).filter(k=>/^att_[a-f0-9]{32}$/.test(k)||/^sub_[\w.-]{1,120}$/.test(k))]
   for(let k of extra)if(fields[k])keys[k]='string'
   let row=out[id]??={}
   for(let [k,type] of Object.entries(keys)){
@@ -455,7 +457,7 @@ function applyCloud(records){
    if(!label)throw Error('Liste distante inconnue')
    map.set(parent,{id:parent,name:label+' (récupérée)',tasks:[]})
   }
-  map.get(parent).tasks.push({id:id.slice(1),text:r.text[2],rule:r.rule?.[2]||"",anchor:r.anchor?.[2]||"",lead:r.lead?.[2]||"",sound:r.sound?.[2]||"",due:r.due?.[2]||"",priority:r.priority?.[2]||"",aisle:r.aisle?.[2]||"",steps:readSteps(r),done:r.done[2],updated:Math.max(r.text[0],r.done[0])})
+  map.get(parent).tasks.push({id:id.slice(1),text:r.text[2],rule:r.rule?.[2]||"",anchor:r.anchor?.[2]||"",lead:r.lead?.[2]||"",sound:r.sound?.[2]||"",due:r.due?.[2]||"",priority:r.priority?.[2]||"",aisle:r.aisle?.[2]||"",files:Pieces.read(r),steps:readSteps(r),done:r.done[2],updated:Math.max(r.text[0],r.done[0])})
  }
  for(let l of map.values())for(let t of l.tasks)if(subs(t).length){
  if(t.rule)for(let [,s] of subs(t))if(s.slot&&s.slot!==t.due){s.done=false;s.slot=t.due}
@@ -510,6 +512,7 @@ async function sync(force=false){
  await drive('session')
  let me=(await drive('about')).user
  if(!me?.permissionId||me.permissionId!==cloud.folder)throw Error('Compte différent • synchronisation bloquée')
+ await Pieces.flush()
  let listing=await drive('list')
  if(listing.nextPageToken)throw Error('Trop de fichiers Drive')
  let own='clip-'+cloud.device+'.json',found=false,remote={},etags={}
@@ -714,7 +717,7 @@ function bindTabs(){
 
 // COMMON END
 function readyCloud(s){
- if(s?.cloud?.provider==='google13'){cloud=s.cloud;if(!cloud.v18){cloud.seen={};cloud.v18=true}}
+ if(s?.cloud?.provider==='google13'){cloud=s.cloud;if(!cloud.v110){cloud.seen={};cloud.v18=true;cloud.v110=true}}
  cloud.provider='google13'
  if(!s?.cloud)for(let [i,name] of ['Courses','Maison','École'].entries()){
  let l=lists.find(x=>x.name===name)
@@ -725,5 +728,164 @@ function readyCloud(s){
 $('mini').hidden=!win
 if(!native)$('cloud').hidden=true
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(renderDate!==day()&&!$('box').open)draw();if(native)schedule(500)}})
+// FILES START
+// Pièces jointes. Le JSON ne contient que les références.
+const Pieces=(()=>{
+ const limit=4*1024*1024, key=/^att_[a-f0-9]{32}$/, driveId=/^[\w-]{1,200}$/
+ const isCloud=()=>native?cloud.enabled:personal
+ const dbName=()=>native?'clip-files-native':space+':files'
+ function valid(a){
+  if(a===null)return null
+  if(!a||typeof a.name!=='string'||!a.name.trim()||a.name.length>240)throw Error('Nom de pièce invalide')
+  if(a.url){
+   if(typeof a.url!=='string'||a.url.length>2048||!/^https?:\/\//i.test(a.url))throw Error('Lien HTTP ou HTTPS requis')
+   const u=new URL(a.url)
+   if(u.username||u.password)throw Error('Identifiants interdits dans un lien')
+   return {name:a.name,url:u.href}
+  }
+  if(!Number.isInteger(a.size)||a.size<1||a.size>limit||!/^[a-f0-9]{64}$/.test(a.hash)||typeof a.id!=='string'||a.id&&!driveId.test(a.id))throw Error('Référence de fichier invalide')
+  return {name:a.name,size:a.size,hash:a.hash,id:a.id}
+ }
+ function entries(t){return Object.entries(t.files||{}).filter(([k,a])=>key.test(k)&&a)}
+ function fields(t){return Object.fromEntries(Object.entries(t.files||{}).filter(([k])=>key.test(k)).map(([k,a])=>[k,JSON.stringify(valid(a))]))}
+ function read(r){return Object.fromEntries(Object.entries(r).filter(([k])=>key.test(k)).map(([k,v])=>[k,valid(JSON.parse(v[2]))]))}
+ function store(op,k,value){
+  return new Promise((ok,no)=>{
+   const q=indexedDB.open(dbName(),1)
+   q.onupgradeneeded=()=>q.result.createObjectStore('files')
+   q.onerror=()=>no(Error('Stockage indisponible'))
+   q.onsuccess=()=>{
+    const db=q.result,tx=db.transaction('files',op==='get'?'readonly':'readwrite'),s=tx.objectStore('files')
+    const req=op==='put'?s.put(value,k):op==='clear'?s.clear():s[op](k)
+    tx.oncomplete=()=>{db.close();ok(req.result)}
+    tx.onabort=()=>{db.close();no(Error('Stockage indisponible ou saturé'))}
+   }
+  })
+ }
+ async function digest(blob){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('')}
+ function base64(blob){return new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result.split(',')[1]);reader.onerror=no;reader.readAsDataURL(blob)})}
+ async function transfer(a,blob){
+  const upload=!!blob
+  if(!isCloud())throw Error('Fichier absent de cet appareil. Reconnecte le compte d’origine.')
+  let body
+  if(upload){
+   const meta=JSON.stringify({name:'piece-'+rand()+'.bin',parents:['appDataFolder']})
+   body=new Blob(['--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+meta+'\r\n--'+boundary+'\r\nContent-Type: application/octet-stream\r\n\r\n',blob,'\r\n--'+boundary+'--\r\n'])
+  }
+  if(native){
+   await drive('session')
+   if(!cloud.folder||(await drive('about')).user?.permissionId!==cloud.folder)throw Error('Compte différent')
+   if(upload)return (await drive('binary',await base64(body))).id
+   const r=await rpc('piece:'+a.id)
+   if(r.code!==200)throw Error('Téléchargement impossible · '+r.code)
+   return new Blob([Uint8Array.from(atob(r.body),c=>c.charCodeAt(0))])
+  }
+  return personalDrive.transfer(a,body)
+ }
+ async function get(raw){
+  const a=valid(raw)
+  let blob=await store('get',a.hash)
+  if(!blob){if(!a.id)throw Error('Copie absente. Synchronise depuis l’appareil d’origine.');blob=await transfer(a)}
+  if(blob.size!==a.size||await digest(blob)!==a.hash)throw Error('Fichier incomplet ou modifié')
+  return blob
+ }
+ async function flush(){
+  for(const l of lists)for(const t of l.tasks)for(const [k,a] of entries(t)){
+   if(a.url||a.id)continue
+   const blob=await store('get',valid(a).hash)
+   if(!blob)throw Error('Pièce locale manquante · '+a.name)
+   const id=await transfer(a,blob)
+   if(typeof id!=='string'||!driveId.test(id))throw Error('Envoi non confirmé')
+   if(t.files[k]===a&&lists.includes(l)&&l.tasks.includes(t)){
+    t.files[k]={...a,id}
+    if(native){track();persist()}else{save19(true);await queue;if(failed)throw Error('Stockage indisponible')}
+   }
+  }
+ }
+ function button(t,j){
+  const n=entries(t).length
+  return '<button class="clipBtn" title="Pièces jointes" aria-label="Pièces jointes · '+n+'" onclick="Pieces.open('+j+')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 11 11 21a6 6 0 0 1-8-9L14 2a4 4 0 0 1 6 6L9 18a2 2 0 0 1-3-3l10-10"/></svg>'+(n||'')+'</button>'
+ }
+ let busy=false,preview='',receiver=null
+ function clear(){if(preview)URL.revokeObjectURL(preview);preview=''}
+ function open(j){
+  const t=shown[j].t
+  clear()
+  modal(head('Pièces jointes')+'<p class="pieceName">'+esc(t.text)+'</p><div id="drop110" tabindex="0"><b>Ajouter à la tâche</b><div class="row wrap"><button class="primary" id="browse110">＋ Fichier ou photo</button><button id="link110">Lien</button></div><small>4 Mio par fichier · Dépose ici ou colle une capture avec Ctrl+V.</small></div><input hidden type="file" id="pick110" multiple><div id="linkForm110" hidden><input id="url110" type="url" placeholder="https://…" aria-label="Adresse"><input id="title110" placeholder="Titre facultatif"><button id="addLink110">Ajouter le lien</button></div><p role="status" id="msg110"></p><div id="list110"></div><div id="preview110"></div><small>La sauvegarde JSON contient les références uniquement. Retirer une pièce conserve le fichier pour les autres appareils.</small>')
+  const msg=$('msg110'),drop=$('drop110'),box=$('box')
+  const active=()=>msg.isConnected&&box.open&&lists.some(l=>l.tasks.includes(t))
+  const report=v=>msg.textContent=v
+  function saveFile(k,a){if(!active())throw Error('Tâche fermée');change(()=>{t.files??={};t.files[k]=a});render()}
+  async function act(fn){
+   if(busy)return
+   busy=true;report('Traitement…')
+   try{await fn()}catch(e){report(e.message||'Opération impossible')}finally{busy=false}
+  }
+  function add(files){return act(async()=>{
+   if(!native&&temporary)throw Error('Utilise une session locale pour les fichiers.')
+   let count=0
+   for(const f of files){
+    if(!f.size||f.size>limit)throw Error('Fichier vide ou supérieur à 4 Mio · '+f.name)
+    const a=valid({name:f.name||'Capture.png',size:f.size,hash:await digest(f),id:''})
+    if(entries(t).some(([,x])=>x.hash===a.hash))continue
+    await store('put',a.hash,f)
+    saveFile('att_'+rand(),a);count++
+   }
+   report(count?count+' ajout(s)'+(isCloud()?' · Ferme pour synchroniser.':' · Sur cet appareil.'):'Déjà présent')
+  })}
+  if(phone){
+   const b=document.createElement('button');b.textContent='Prendre une photo'
+   $('browse110').after(b)
+   receiver=f=>{if(active())add([new File([Uint8Array.from(atob(f.data),c=>c.charCodeAt(0))],f.name)])}
+   b.onclick=()=>send('camera110')
+   $('browse110').onclick=()=>send('pick110')
+  }else $('browse110').onclick=()=>$('pick110').click()
+  $('pick110').onchange=e=>{add([...e.target.files]);e.target.value=''}
+  drop.ondragover=e=>e.preventDefault()
+  drop.ondrop=e=>{e.preventDefault();e.stopPropagation();add([...e.dataTransfer.files])}
+  box.onpaste=e=>{if(e.clipboardData.files.length){e.preventDefault();add([...e.clipboardData.files])}}
+  box.addEventListener('close',()=>{box.onpaste=null;receiver=null;clear()},{once:true})
+  $('link110').onclick=()=>{$('linkForm110').hidden=false;$('url110').focus()}
+  $('addLink110').onclick=()=>act(()=>{
+   const url=$('url110').value.trim(),name=$('title110').value.trim()||url.slice(0,240)
+   saveFile('att_'+rand(),valid({url,name}));$('linkForm110').hidden=true;$('title110').value=$('url110').value='';report('Lien ajouté')
+  })
+  function render(){
+   clear();$('preview110').replaceChildren()
+   const list=$('list110');list.replaceChildren()
+   for(const [k,raw] of entries(t)){
+    const row=document.createElement('section');row.className='pieceRow';list.append(row)
+    function action(text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=()=>act(fn);row.append(b)}
+    action('Retirer',()=>{if(confirm('Retirer cette pièce de la tâche ?'))saveFile(k,null);report('')})
+    let a;try{a=valid(raw)}catch{row.prepend('Référence invalide');continue}
+    const title=document.createElement('b');title.textContent=a.name;row.prepend(title)
+    const info=document.createElement('small');title.after(info)
+    info.textContent=a.url||Math.ceil(a.size/1024)+' Kio · '+(a.id?'Drive':isCloud()?'En attente':'Local')
+    if(a.url){
+     action('Ouvrir',()=>{if(native)send('link110',a.url);else window.open(a.url,'_blank','noopener,noreferrer');report('')})
+     continue
+    }
+    const ext=a.name.split('.').pop().toLowerCase()
+    if(['png','jpg','jpeg','webp','gif'].includes(ext))action('Aperçu',async()=>{
+     const blob=await get(a);if(!active())return
+     clear();const img=new Image();img.alt=a.name;img.src=preview=URL.createObjectURL(blob.slice(0,blob.size,'image/'+(ext==='jpg'?'jpeg':ext)))
+     $('preview110').replaceChildren(img);report('');img.scrollIntoView({block:'nearest'})
+    })
+    action('Enregistrer',async()=>{
+     const blob=await get(a);if(!active())return
+     const name=a.name.replace(/[\\/:*?"<>|\x00-\x1f\u202a-\u202e]/g,'_')
+     if(native)send('export110',JSON.stringify({name,data:await base64(blob)}))
+     else{const x=document.createElement('a');x.download=name;x.href=URL.createObjectURL(blob.slice(0,blob.size,'application/octet-stream'));x.click();setTimeout(()=>URL.revokeObjectURL(x.href),30000)}
+     report('')
+    })
+    if(a.id)action('Garder hors ligne',async()=>{await store('put',a.hash,await get(a));report('Copie disponible hors ligne')})
+   }
+  }
+  render()
+ }
+ return {receive:f=>receiver?.(f),fields,read,button,open,flush,clearCache:()=>store('clear')}
+})()
+
+// FILES END
 
 </script><script src="transport.js"></script><script src="personal.js"></script><script src="session.js"></script><script src="offline.js"></script></html>
