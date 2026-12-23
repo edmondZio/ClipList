@@ -1,0 +1,722 @@
+<!doctype html><html lang="fr"><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="192.png"><meta name=viewport content="width=device-width, initial-scale=1"><meta name=theme-color content="#11594e"><title>ClipList • Mes listes</title>
+<style>
+*{box-sizing:border-box}body{--paper:white;--bg:#f4f6f2;--ink:#172e2b;--mut:#576e68;--line:#dfe6df;--wash:#dfefe6;--green:#11594e;margin:auto;max-width:1150px;padding:0 4%;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body.dark{color-scheme:dark;--paper:#203530;--bg:#122521;--ink:#f3fff8;--line:#39554d;--mut:#b1cbc3;--wash:#345549;--green:#227969}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--paper);min-width:0}button,select{cursor:pointer}button{font-weight:550;font-size:14px;min-height:42px}button:hover{filter:brightness(.93)}button:disabled{opacity:.5}header,section,.row,.task{display:flex;align-items:center;gap:8px}header{padding:24px 0;margin-bottom:22px;border-bottom:1px solid var(--line)}strong{font-size:23px;letter-spacing:-1px}.grow,strong{flex:1;min-width:0;overflow-wrap:anywhere}main{display:grid;grid-template-columns:220px minmax(0,1fr);gap:4vw}aside button{display:flex;align-items:center;gap:9px;text-align:left;width:100%;margin:5px 0;background:none;border-color:transparent;font-size:16px}aside button.active{background:var(--wash)}small,p{color:var(--mut)}small{font-size:13px}aside small{font-weight:bold;letter-spacing:1px}aside button:last-child{border:1px dashed var(--mut);margin-top:16px}
+article{background:var(--green);color:white;padding:25px;border-radius:22px;position:relative;overflow:hidden}article:before{content:"";position:absolute;right:-60px;top:-130px;width:230px;height:230px;border:32px solid #ffffff0a;border-radius:50%;pointer-events:none}
+h1,h2{margin:0;letter-spacing:-.7px;overflow-wrap:anywhere}h1{font-size:30px}article button,.primary{background:#d4f284;color:#18342a;border:0;padding:12px 17px}article button[aria-label]{background:#ffffff1a;color:white;padding:10px 14px}progress{width:100%;height:8px;margin:12px 0 20px;appearance:none;border:0;border-radius:9px;overflow:hidden;background:#ffffff35}progress::-webkit-progress-bar{background:transparent}progress::-webkit-progress-value{background:#d4f284}section{margin:16px 0;flex-wrap:wrap}.task{padding:9px;background:var(--paper);border:1px solid var(--line);border-radius:15px;margin:7px 0}.task button{background:none;border:none;font-size:18px}.task .grow{text-align:left;font-size:17px;font-weight:450;padding:4px}input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--green);cursor:pointer}input:checked+button{text-decoration:line-through;color:var(--mut)}dialog{width:min(94%,600px);padding:20px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:inherit;max-height:92dvh}dialog::backdrop{background:#09272191}textarea,dialog select{width:100%;margin:6px 0}footer{position:sticky;bottom:-20px;background:var(--bg);padding:12px 0;display:flex;gap:8px}#msg{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#263b35;color:white;border-radius:16px;padding:12px;width:max-content;max-width:95%;z-index:3}#msg:empty{display:none}.big .task .grow{font-size:22px;padding:10px}.big .task input{width:32px;height:32px}.big aside{display:none}.big main{display:block}#empty{text-align:center;padding:32px 10px}.wrap{flex-wrap:wrap}
+@media(max-width:730px){main{display:block}aside{display:flex;overflow:auto;gap:6px;margin-bottom:12px}aside small,header small{display:none}aside button,aside button:last-child{margin:0;width:auto;white-space:nowrap;font-size:14px}aside span.grow{min-width:max-content}header{margin-bottom:12px;padding:14px 0}article{padding:17px}h1{font-size:25px}header button{padding:6px;font-size:12px}header{flex-wrap:wrap}strong{min-width:76px;font-size:20px}.task{gap:4px}dialog{padding:13px}section{gap:5px}}
+.task small{overflow-wrap:anywhere}body{padding-bottom:30px}button:focus-visible{outline:3px solid #639992}
+@media(max-width:730px){aside{scrollbar-width:thin}aside button:last-child{white-space:nowrap}dialog{max-width:97vw}section label{min-width:110px!important}article button{font-size:13px;padding:12px}#preview .task{padding:5px}#preview button{padding:5px}} body{padding-bottom:90px}header{margin-bottom:20px;flex-wrap:wrap}article{box-shadow:0 6px 20px #17372b12}article button[aria-label]{background:#ffffff1a;color:white}#pasteBtn{background:#d4f284;color:#18342a}.entry{box-shadow:0 2px 6px #19372905;transition:background .15s}.entry:has(:checked){opacity:.72;background:var(--wash)}.entry small{display:block;font-size:13px;font-weight:600}.late,#clear{color:#af3e28}.dark .late,.dark #clear{color:#ffb39e}h3{font-size:15px;margin:21px 0 7px}.toolbar{margin:12px 0}#syncTime{margin-left:auto;font-size:11px}.finished{margin-top:19px}.finished .grow{text-align:left;color:var(--mut);background:none;border:none}#hint{margin-bottom:10px}#msg{border-radius:14px;box-shadow:0 6px 20px #0002}#stats{font-size:14px}#dates{gap:4px}#dates button{font-size:13px}.big article{position:sticky;top:0;z-index:2;padding:12px 18px}.big progress{margin:4px 0}.big .entry{touch-action:pan-y;user-select:none}.big #pasteBtn{display:none}.big #mode{position:absolute;right:9px;bottom:15px;font-size:12px;padding:5px}.big #count{padding-right:128px}.compact{padding:0 12px 20px}.compact header{margin:0;padding:7px 0;border:none;gap:4px}.compact header svg,.compact header strong,.compact #syncTime,.compact #count,.compact progress,.compact #mode{display:none}.compact header button{font-size:12px;padding:6px;min-height:32px}.compact main{display:block}.compact aside{display:flex;overflow:auto;gap:4px}.compact aside small{display:none}.compact aside button,.compact aside button:last-child{white-space:nowrap;flex:none;width:auto;margin:2px 0;font-size:13px;padding:6px;min-height:32px}.compact article{padding:9px 13px;border-radius:13px}.compact h1{font-size:19px}.compact #pasteBtn{margin-top:4px;font-size:13px;padding:6px;min-height:32px}.compact section,.compact .toolbar{margin:7px 0}.compact .task{padding:3px 6px}.compact .task button{font-size:15px}.compact .task input{width:21px;height:21px}
+@media(max-width:730px){aside button{flex:none}#syncTime{width:100%;margin-left:3px}.big h1{font-size:21px}#quick{width:90px}article{padding:16px}#mode,#pasteBtn{font-size:13px;padding:9px}#hour,#date{max-width:100%}#msg{font-size:14px}#dates button{padding:6px}}
+[hidden]{display:none!important}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:5px}.dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(660px,100%);background:var(--wash,#eee);padding:10px;box-shadow:0 -6px 26px #0003;z-index:10}.tiles button{font-size:14px;padding:5px}.aim{background:#c9f46a!important;color:#16382d!important}.task .grip{cursor:grab;touch-action:none;user-select:none;font-size:23px;padding:2px;min-width:33px}.summary progress{background:#889a9744}.summary progress::-webkit-progress-value{background:#39a578}.steps{margin:-3px 4px 12px 25px}.steps .summary{font-size:14px;width:100%;text-align:left}.summary progress{width:38%;height:8px;margin:0 6px;vertical-align:middle;accent-color:#24967a}.steps label{padding:7px;overflow-wrap:anywhere}.steps input:checked+span{text-decoration:line-through;opacity:.65}#children input.grow{min-width:0;width:60%}#more,#listName,#kind{display:block;width:100%;margin:8px 0}.tiles button{overflow-wrap:anywhere}@media(max-height:500px){.dock{grid-template-columns:repeat(4,1fr)}.dock button{font-size:11px;min-height:32px}}#theme{min-width:40px;font-size:21px;line-height:1}.star{color:#915c00}.dark .star{color:#ffdc76}#searchBar label{padding-top:8px}#destination{margin:8px 0}#destination select{max-width:100%}#destination label{min-width:0}#dates button{font-size:13px;padding:7px}.dark input::placeholder,.dark textarea::placeholder{color:#b6cdc6;opacity:1}.dark .entry input[type=checkbox]:not(:checked){outline:1px solid #a9c7bc;outline-offset:-2px}.entry .grow{overflow-wrap:anywhere}dialog footer{position:sticky;bottom:0;background:var(--bg);z-index:1;padding:8px 0}
+@media(max-width:730px){header{padding:9px 0;gap:6px;margin-bottom:7px}aside{margin-bottom:7px}body:not(.big) article{padding:12px 15px;border-radius:17px}body:not(.big) h1{font-size:23px}#bar{margin:5px 0 8px}article #count{font-size:14px}#count+progress{display:block}main>div>section{margin:10px 0}#syncTime{font-size:12px}#theme{min-width:36px}header strong{font-size:17px}header svg{width:32px;height:32px}#searchBar{margin:6px 0}.entry small{font-size:12px}}
+#agendaBox{display:flex;align-items:center;gap:12px;margin:12px 0 0;color:var(--mut);font-size:14px}#agendaDest{flex:1;min-width:0;padding:7px}.entry .star{font-size:18px}.calendar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0}.calendar label{min-width:0;font-size:14px}.calendar select{font-size:14px;padding:8px}.calendar small,#week{grid-column:1/-1}#week{display:flex;justify-content:space-between}#week label{display:grid;justify-items:center;gap:4px}#week input{margin:0;width:22px;height:22px}.tab18{touch-action:none;user-select:none;cursor:grab}.tab18.moving{opacity:.55}.tab18.drop18{box-shadow:inset 0 0 0 3px #79b745;background:var(--wash)}#permissionState{display:block;color:var(--mut)}
+#bar19{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px}#bar19 button{font-size:14px;padding:6px 12px}dialog a{color:inherit}dialog::backdrop{background:#10241eda}
+</style>
+<div id="bar19"><small role="status" id="storage19"></small><button id="leave19">Quitter</button></div>
+<dialog id="waiting19"><h2>ClipList</h2><p id="why19">Ouverture…</p><button hidden id="retry19">Réessayer</button> <a href="./">Accueil</a></dialog>
+<dialog id="rescue19"><h2>Enregistrement suspendu</h2><p id="issue19"></p><p>Exporte tes modifications avant de recharger.</p><button id="copy19">Exporter en JSON</button> <button id="reload19">Recharger</button></dialog>
+<header><svg width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#11594e"/><path d="M9 21l7 7L31 12" fill="none" stroke="#d4f284" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>ClipList</strong><button id=cloud onclick="panel()">Google Drive</button><button onclick="document.body.classList.toggle('dark');updateTheme();save()" id=theme aria-label="Thème">◐</button><button onclick="settings()">Options</button><button id=mini hidden onclick="send('mini')">Quick</button><button id=pin hidden onclick="send('pin')">Épingler</button></header><div hidden id=hint><button id=acceptClip onclick="importText(clipText)"></button><button onclick="clipText='';$('hint').hidden=true">Ignorer</button></div>
+<main><aside id="nav"></aside><div>
+<article><div class=row><h1 class=grow id=title></h1><button id=manageBtn onclick="manage()" aria-label="Gérer la liste">•••</button></div><div id=count></div><progress id=bar></progress><div class="row wrap"><button id=pasteBtn onclick="paste()">＋ Coller une liste</button><button id=mode onclick="document.body.classList.toggle('big');draw();wake()">Mode courses</button></div><button hidden id=returnBtn onclick="agenda=false;draw()">Retour à la liste</button></article>
+<label hidden id=agendaBox>Ajouter dans <select id=agendaDest></select></label><section><input class=grow id=quick placeholder="Ajouter une tâche…" maxlength=2000><button onclick="add()" aria-label="Ajouter">＋</button><button onclick="toggleSearch()" aria-label="Rechercher">Chercher</button></section>
+<div id=searchBar hidden><input type=search id=find placeholder="Chercher dans la liste" oninput="draw()" style="width:100%"><label class=row><input type=checkbox id=allLists onchange="draw()">Toutes les listes</label></div>
+<div class="row wrap toolbar"><button id=group onclick="change(()=>current.group=current.group==='yes'?'no':'yes')">Par rayon</button><button id=sort onclick="arrange()">Ordre</button><small id=syncTime></small></div><div id=items></div><section id=actions></section></div></main>
+<dialog id=box></dialog><div role=status id=msg></div>
+<script>
+const phone=null,win=null,native=false
+function send(op,data=''){let v=JSON.stringify({op,data});if(phone)phone.post(v);else win.postMessage(v)}
+function receive({op,data}){
+platformMessage(op,data)
+if(op==='mini')quickMode(data==='1')
+if(op==='pin')$('pin').textContent=data==='1'?'Détacher':'Épingler'
+if(op==='peek'){clipText=data;let n=parse(data).length;$('hint').hidden=n<2||!compact;$('acceptClip').textContent=n+' lignes · Prévisualiser'}
+if(op==='rpc'){let r=JSON.parse(data);waiting.get(r.id)?.(r);return}
+if(op==='init'){try{let initial=data?JSON.parse(data):null;if(initial)load(initial);draw();readyCloud(initial);document.body.inert=false;if(win){send('ready');persist()}}catch(e){if(win)send('failed');else throw e}}
+if(op==='note')note(data)
+if(op==='paste'&&data){if(!$('box').open||!$('source'))paste();$('source').value=data;reparse()}
+if(op==='restore')restore({text:async()=>data})
+if(op==='back'){if($('box').open)closeBox();else if(document.body.classList.contains('big'))$('mode').click();else send('hide')}
+}
+
+const $=id=>document.getElementById(id),uid=()=>crypto.randomUUID?.()||Date.now()+'-'+Math.random(),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),fresh=name=>({name,id:uid(),tasks:[]}),key=s=>s.trim().toLowerCase().normalize(),task=text=>({text,due:detect(text),id:uid(),done:false,updated:Date.now()})
+let lists=['Courses','Maison','École'].map(fresh),current=lists[0],trash=[],db,timer,undoState,drag
+function note(t){clearTimeout(timer);$('msg').textContent=t;timer=setTimeout(()=>$('msg').textContent='',4000)}
+function state(){return {version:1,prefs,lists,active:current.id,trash,dark:document.body.classList.contains('dark')}}
+function load(s){prefs=s.prefs||{};lists=s.lists;current=lists.find(l=>l.id===s.active)||lists[0];trash=s.trash;document.body.classList.toggle('dark',s.dark)}
+function save(){save19()}
+function change(fn){undoState=structuredClone(state());fn();let moved=advanceAll();save();draw();if(moved.length)toast('Prochaine échéance · '+dueName(moved[0].due))}
+function modal(html){$('box').innerHTML=html;if(!$('box').open)$('box').showModal();$('box').scrollTop=0}
+function closeBox(){$('box').close()}
+function head(t){return '<div class=row><h2 class=grow>'+t+'</h2><button onclick="closeBox()" aria-label="Fermer">×</button></div>'}
+function selectList(i){agenda=false;$('allLists').checked=false;current=lists[i];$('find').value=$('quick').value='';draw();save()}
+const expanded=new Set()
+function shopping(l){return l.kind?l.kind==='shop':/^(courses|no[eë]l)$/i.test(l.name.trim())}
+function create(modify=false){
+ modal(head(modify?'Type de liste':'Nouvelle liste')+(modify?'':'<label>Nom<input id=listName placeholder="Ex. Noël"></label>')+'<label>Type<select id=kind><option value="todo">Tâches · sans rayons</option><option value="shop">Courses · avec rayons</option></select></label><footer><button class=primary id=confirmList>Enregistrer</button></footer>')
+ if(modify)$('kind').value=shopping(current)?'shop':'todo'
+ else {$('listName').focus();$('listName').onkeydown=e=>{if(e.key==='Enter')$('confirmList').click()}}
+ $('confirmList').onclick=()=>{
+ let n=modify?current.name:$('listName').value.trim(),kind=$('kind').value
+ if(!n)return
+ closeBox();change(()=>{if(!modify){agenda=false;current=fresh(n);lists.push(current);$('find').value=$('quick').value=''}
+ current.kind=kind;current.group=kind==='shop'?'yes':'no'})
+ }
+}
+function subs(t){return Object.entries(t.steps||{}).filter(([id,s])=>s&&s.text)}
+function finish(t,v){t.done=v;t.updated=Date.now();for(let [,s] of subs(t))s.done=v}
+function calc(t){let a=subs(t);if(a.length)t.done=a.every(([,s])=>s.done);t.updated=Date.now()}
+function tick(j,k){let t=shown[j].t,s=subs(t)[k][1];change(()=>{s.done=!s.done;calc(t)});if(t.done)toast('Tâche terminée')}
+function details(t,j){
+ let a=subs(t),n=a.filter(([,s])=>s.done).length,open=expanded.has(t.id),pct=Math.round(100*n/a.length)
+ if(!a.length)return ''
+ return '<div class=steps><button class=summary aria-expanded="'+open+'" onclick="expand('+j+')">'+(open?'▾':'▸')+' '+n+' / '+a.length+' · '+pct+' % <progress max=100 value="'+pct+'"></progress></button>'+(open?a.map(([,s],k)=>'<label class=row><input type=checkbox '+(s.done?'checked':'')+' onchange="tick('+j+','+k+')"><span>'+esc(s.text)+'</span></label>').join(''):'')+'</div>'
+}
+function expand(j){let id=shown[j].t.id;if(expanded.has(id))expanded.delete(id);else expanded.add(id);draw()}
+function editor(t,l){
+ for(let id of ['sector','learn'])$(id).closest('label').hidden=!shopping(l)
+ let draft=structuredClone(t.steps||{})
+ $('dates').insertAdjacentHTML('afterend','<section style="display:block"><b>Sous-tâches</b><div id=children></div><textarea rows=2 id=more placeholder="1CA, 1CB, 2CA… ou une par ligne"></textarea></section>')
+ for(let [id,s] of subs(t)){
+ let row=document.createElement('div');row.className='row'
+ row.innerHTML='<input type=checkbox aria-label="Terminée"><input class=grow aria-label="Sous-tâche"><button aria-label="Retirer">×</button>'
+ let [c,x,b]=row.children;c.checked=s.done;x.value=s.text;c.onchange=()=>draft[id].done=c.checked;x.oninput=()=>draft[id].text=x.value.trim();b.onclick=()=>{draft[id]=null;row.remove()};$('children').append(row)
+ }
+ return ()=>{
+ for(let k in draft)if(!draft[k]?.text)draft[k]=null
+ for(let text of $('more').value.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean))draft[uid()]={text,done:false}
+ t.steps=draft;calc(t)
+ }
+}
+function stepFields(t){return Object.fromEntries(Object.entries(t.steps||{}).map(([id,s])=>['sub_'+id,JSON.stringify(s)]))}
+function readSteps(r){
+ let steps={}
+ for(let k in r)if(/^sub_[\w.-]{1,120}$/.test(k)){
+ let s=JSON.parse(r[k][2]);if(s!==null&&(typeof s?.text!=='string'||typeof s.done!=='boolean'))throw Error('Sous-tâche invalide')
+ steps[k.slice(4)]=s
+ }
+ return steps
+}
+function assign(x,v){
+ let {t,l}=x
+ if(!lists.includes(l)||!l.tasks.includes(t))return
+ change(()=>{t.aisle=v;let rules=JSON.parse(l.rules||'{}');rules[':'+norm(t.text)]=v;l.rules=JSON.stringify(rules)})
+ toast('Classé · '+v)
+}
+function choose(j,seq=false){
+ let x=seq?shown.find(({t})=>!t.done&&aisle(t)===sections.at(-1)[0]):shown[j]
+ if(!x){closeBox();return}
+ modal(head(seq?'Classement rapide':'Changer de rayon')+'<p>'+esc(x.t.text)+'</p><div class=tiles>'+order().filter(v=>!seq||v!==sections.at(-1)[0]).map(v=>'<button>'+esc(v)+'</button>').join('')+'</div><p>Le choix sera mémorisé pour cet article.</p>')
+ document.querySelectorAll('.tiles button').forEach(b=>b.onclick=()=>{assign(x,b.textContent);if(seq)choose(0,true);else closeBox()})
+}
+let dragging=false
+function grab(e,j){
+ if(e.button!==0||dragging)return
+ let a=e.currentTarget,x=shown[j],panel,target
+ a.setPointerCapture(e.pointerId)
+ a.onpointermove=p=>{
+ if(!panel&&Math.hypot(p.clientX-e.clientX,p.clientY-e.clientY)<6)return
+ if(!panel){
+ dragging=true;panel=document.createElement('div');panel.className='tiles dock';panel.innerHTML=order().map(v=>'<button>'+esc(v)+'</button>').join('');document.body.append(panel)
+ }
+ target?.classList.remove('aim')
+ target=document.elementFromPoint(p.clientX,p.clientY)?.closest('.dock button,[data-aisle]')
+ target?.classList.add('aim')
+ }
+ function stop(p){
+ a.onpointermove=a.onpointerup=a.onpointercancel=a.onlostpointercapture=null
+ target?.classList.remove('aim');panel?.remove();dragging=false
+ if(p.type==='pointerup'&&target)assign(x,target.dataset.aisle||target.textContent)
+ else if(p.type==='pointerup'&&!panel)choose(j)
+ }
+ a.onpointerup=a.onpointercancel=a.onlostpointercapture=stop
+}
+
+let agenda=false,compact=false,prefs={},shown=[],clipText='',hiddenDone=false
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())
+function day(n=0){let d=new Date();d.setDate(d.getDate()+n);return iso(d)}
+function detect(text){
+ let m=text.match(/(?:^|\s)(aujourd['’]hui|demain|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|(?:le\s+)?\d{1,2}\/\d{1,2}(?:\/\d{4})?)(?:\s+(?:à\s*)?([01]?\d|2[0-3])(?:h|:)([0-5]\d)?)?\s*$/i)
+ if(!m)return ''
+ let v=key(m[1]),date=day(),i=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'].indexOf(v)
+ if(v==='demain')date=day(1)
+ if(i>=0)date=day((i-new Date().getDay()+7)%7)
+ if(v.includes('/')){
+ if(!v.startsWith('le ')&&!m[2]&&v.split('/').length<3)return ''
+ let [d,b,y]=v.replace(/^le\s+/,'').split('/').map(Number),dt=new Date(y||new Date().getFullYear(),b-1,d)
+ if(!y&&iso(dt)<day())dt.setFullYear(dt.getFullYear()+1)
+ if(dt.getDate()!==d||dt.getMonth()!==b-1)return ''
+ date=iso(dt)
+ }
+ return date+(m[2]?'T'+pad(+m[2])+':'+(m[3]||'00'):'')
+}
+function dueName(v){
+ if(!v)return ''
+ let [d,h]=v.split('T')
+ return (d===day()?'Aujourd’hui':d===day(1)?'Demain':d.split('-').reverse().join('/'))+(h?' · '+h:'')
+}
+const sections=[
+ ['🥬 Fruits et légumes','pomme|poire|khassi|salade|tomate|orange|fraise|melon|banane|mangue|avocat|citron|raisins?|framboise|oignon|ail|carotte|courgette|persil|menthe|concombre|brocoli|aubergine|poivron|champignon|laitue|patate|chou|kiwi|fruit|legume'],
+ ['🥖 Boulangerie','pain|khibiz|khobez|khobz|baguette|croissant|brioche|pita|sandwich|couque'],
+ ['🥩 Boucherie','poulet|viande|boeuf|steak|agneau|hach(e|is)|jambon|saucisse|lardon|porc|dinde|merguez'],
+ ['🐟 Poissonnerie','surimi|poisson|saumon|crevette|cabillaud|moule|thon'],
+ ['🧀 Produits frais','lait|yaourt|yoghourt|yogourt|beurre|fromage|oeuf|creme|mozzarella|labne|halloumi|feta|parmesan'],
+ ['🍲 Plats préparés','soupe|potage|lasagne|quiche|houmous'],
+ ['🧊 Surgelés','surgele|glace|pizza|frite'],
+ ['🥫 Épicerie','riz|pate|farine|sucre|sel|poivre|huile|biscuit|chocolat|chips|cereale|confiture|lentille|miel|vinaigre|sauce|conserve|semoule|spaghetti|boulgour'],
+ ['🥤 Boissons','pepsi|cola|coca|eau|jus|cafe|the|limonade|soda|biere|vin'],
+ ['🧴 Hygiène et entretien','savon|lessive|papier|essuie|dentifrice|shampooing|shampoing|vaisselle|eponge|nettoyant|deodorant|couche|gel'],
+ ['📦 À classer','']]
+const norm=x=>key(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('œ','oe').replace(/^\d+\s*(?:x|kg|g|l)?\s+/,'')
+function aisle(t,l=current){
+ if(t.aisle)return t.aisle
+ let n=norm(t.text)
+ try{let v=JSON.parse(l.rules||'{}')[':'+n];if(sections.some(x=>x[0]===v))return v}catch{}
+ return sections.find(([s,words])=>!words||new RegExp('\\b('+words+')s?\\b').test(n))[0]
+}
+function order(l=current){let a=sections.map(x=>x[0]);try{return [...new Set([...JSON.parse(l.order||'[]').filter(x=>a.includes(x)),...a])]}catch{return a}}
+function arrange(){
+ let o=order()
+ function show(){modal(head('Ordre des rayons')+o.map((v,i)=>'<div class=task data-rank="'+i+'"><button class=grip title="Déplacer">⠿</button><span class=grow>'+v+'</span><button data-step="-1" data-idx="'+i+'">↑</button><button data-step="1" data-idx="'+i+'">↓</button></div>').join('')+'<footer><button class=primary id=keep>Enregistrer</button></footer>')
+ $('box').querySelectorAll('[data-rank] .grip').forEach((b,i)=>b.onpointerdown=e=>{
+ b.setPointerCapture(e.pointerId);let hit
+ b.onpointermove=p=>{hit?.classList.remove('aim');hit=document.elementFromPoint(p.clientX,p.clientY)?.closest('[data-rank]');hit?.classList.add('aim')}
+ b.onpointerup=b.onpointercancel=p=>{hit?.classList.remove('aim');b.onpointermove=null;if(p.type==='pointerup'&&hit){let y=$('box').scrollTop;o.splice(+hit.dataset.rank,0,o.splice(i,1)[0]);show();$('box').scrollTop=y}}
+ })
+ $('box').querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{let i=+b.dataset.idx,j=i+Number(b.dataset.step),p=$('box').scrollTop;if(o[j]){[o[i],o[j]]=[o[j],o[i]];show();$('box').scrollTop=p}})
+ $('keep').onclick=()=>{change(()=>current.order=JSON.stringify(o));closeBox()}}
+ show()
+}
+const colors=['#11594e','#364780','#78426c','#914123','#295976','#47532a'],icons=['🛒','🏡','📚','🗓️','💼','⭐','🎯','🧰','✈️','📝','🌱','🍽️']
+function hue(l){return colors.includes(l.tint)?l.tint:colors[0]}
+function icon(l){return icons.includes(l.icon)?l.icon:({'Courses':'🛒','École':'📚','Maison':'🏡'}[l.name]||'📝')}
+function styleList(){
+ modal(head('Personnaliser')+'<p>Symbole</p><div class="row wrap">'+icons.map(x=>'<button data-ico="'+x+'">'+x+'</button>').join('')+'</div><p>Couleur</p><div class="row wrap">'+colors.map(c=>'<button style="background:'+c+';width:42px" data-col="'+c+'"></button>').join('')+'</div><footer><button id=keep class=primary>Enregistrer</button></footer>')
+ let a=icon(current),b=hue(current)
+ function paint(){$('box').querySelectorAll('[data-ico],[data-col]').forEach(el=>{el.style.outline=(el.dataset.ico===a||el.dataset.col===b)?'3px solid #85b849':'';el.onclick=()=>{a=el.dataset.ico||a;b=el.dataset.col||b;paint()}})}
+ paint();$('keep').onclick=()=>{change(()=>{current.icon=a;current.tint=b});closeBox()}
+}
+function undo(){if(!undoState)return;load(undoState);undoState=null;save();draw();note('Action annulée')}
+function toast(s){note(s);$('msg').insertAdjacentHTML('beforeend',' <button style="color:#11594e;background:white" onclick="undo()">Annuler</button>')}
+function clearDone(){
+ let a=current.tasks.filter(t=>t.done)
+ if(!a.length)return
+ change(()=>{trash.push({...fresh(current.name),origin:current.id,tasks:a});current.tasks=current.tasks.filter(t=>!t.done)})
+ toast(a.length+' retirée(s)')
+}
+function complete(j){
+ let {t}=shown[j]
+ if(subs(t).length&&!confirm(t.done?"Rouvrir toutes les sous-tâches ?":"Terminer toutes les sous-tâches ?")){draw();return}
+ change(()=>{finish(t,!t.done)})
+ if(phone)send('pulse')
+ if(!t.rule&&(agenda||document.body.classList.contains('big')))toast(t.done?'Coché':'Réactivé')
+}
+function dropRow(j){let {l,t}=shown[j];change(()=>{trash.push({...fresh(l.name),origin:l.id,tasks:l.tasks.splice(l.tasks.indexOf(t),1)})});toast('Tâche retirée')}
+function editRow(j){let {l,t}=shown[j];edit(l.tasks.indexOf(t),l)}
+let themeSent,renderDate=''
+function updateTheme(){
+ let dark=document.body.classList.contains('dark')
+ $('theme').textContent=dark?'☀':'☾'
+ $('theme').title=dark?'Passer au thème clair':'Passer au thème sombre'
+ if(phone&&themeSent!==dark){send('theme',dark?'1':'0');themeSent=dark}
+}
+function toggleSearch(){
+ let hidden=!$('searchBar').hidden
+ $('searchBar').hidden=hidden;$('find').value='';$('allLists').checked=false;draw()
+ if(!hidden)$('find').focus()
+}
+function listOptions(l){return lists.map((v,i)=>'<option value="'+i+'" '+(v===l?'selected':'')+'>'+esc(v.name)+'</option>').join('')}
+function targets(l){
+ const sync=()=>{
+ let other=lists[+$('moveTo').value]
+ for(let k of ['sector','learn'])$(k).closest('label').hidden=!shopping(other)
+ }
+ $('moveTo').onchange=sync;sync()
+}
+function reorder(){
+ let seq=lists.slice()
+ function paint(){
+ modal(head('Ordre des listes')+'<small>Sur cet appareil</small>'+seq.map((l,i)=>'<div class=task><span class=grow>'+icon(l)+' '+esc(l.name)+'</span><button aria-label="Monter" data-pos="'+i+'" data-step="-1" '+(i?'':'disabled')+'>↑</button><button aria-label="Descendre" data-pos="'+i+'" data-step="1" '+(i===seq.length-1?'disabled':'')+'>↓</button></div>').join('')+'<footer><button class=primary id=saveOrder>Enregistrer</button></footer>')
+ $('box').querySelectorAll('[data-pos]').forEach(b=>b.onclick=()=>{let i=+b.dataset.pos,n=i+Number(b.dataset.step),p=$('box').scrollTop;[seq[i],seq[n]]=[seq[n],seq[i]];paint();$('box').scrollTop=p})
+ $('saveOrder').onclick=()=>{change(()=>{lists=seq;prefs.seq=seq.map(l=>l.id)});closeBox()}
+ }
+ paint()
+}
+function localOrder(){
+ if(!Array.isArray(prefs.seq))return
+ const rank=l=>{let i=prefs.seq.indexOf(l.id);return i<0?Infinity:i}
+ lists.sort((a,b)=>rank(a)-rank(b))
+}
+document.addEventListener('keydown',e=>{
+ if($('box').open)return
+ if(e.ctrlKey&&e.key.toLowerCase()==='f'){e.preventDefault();if($('searchBar').hidden)toggleSearch();$('find').select()}
+ if(e.key==='Escape'&&!$('searchBar').hidden){toggleSearch()}
+})
+
+function draw(){
+ updateTheme();renderDate=day()
+ let searchKey=v=>key(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('œ','oe')
+ let q=searchKey($('find').value),globalSearch=!!q&&$('allLists').checked
+ $('find').placeholder=$('allLists').checked?'Toutes les listes…':agenda?'Dans Aujourd’hui…':'Dans cette liste…'
+ 
+ if((agenda||!shopping(current))&&document.body.classList.contains('big')){document.body.classList.remove('big');wake()}
+ let big=document.body.classList.contains('big'),grouped=shopping(current)&&current.group==='yes'&&!agenda
+ let all=lists.flatMap(l=>l.tasks.map((t,i)=>({t,i,l}))),today=all.filter(({t})=>t.due&&t.due.slice(0,10)<=day()&&!t.done).sort((a,b)=>a.t.due.localeCompare(b.t.due))
+ let a=agenda?today:all.filter(x=>x.l===current),r=a.filter(x=>!x.t.done).length
+ $('nav').innerHTML='<small>MES LISTES</small><button class="'+(agenda?'active':'')+'" onclick="seeToday()">☀️ Aujourd’hui · '+today.length+'</button>'+lists.map((l,i)=>'<button class="'+(!agenda&&l===current?'active':'')+'" style="border-left:4px solid '+hue(l)+'" onclick="selectList('+i+')">'+icon(l)+' <span class=grow>'+esc(l.name)+'</span>'+l.tasks.filter(t=>!t.done).length+'</button>').join('')+'<button onclick="create()">＋ Nouvelle liste</button>'
+ bindTabs()
+ $('title').textContent=agenda?'Aujourd’hui':current.name
+ document.querySelector('article').style.background=agenda?'#735022':hue(current)
+ $('count').textContent=agenda?r+' à faire · retards inclus':a.length?(r?r+' à faire':'Tout est terminé !')+' · '+(a.length-r)+' sur '+a.length+' cochées':'Liste vide'
+ $('bar').max=a.length||1;$('bar').value=a.length-r
+ $('mode').textContent=big?'Quitter les courses':'Mode courses'
+ $('mode').hidden=agenda||!shopping(current)
+ $('pasteBtn').hidden=agenda
+ $('manageBtn').hidden=agenda
+ $('returnBtn').hidden=!agenda
+ $('group').hidden=agenda||!shopping(current)
+ $('group').textContent=grouped?'☷ Liste classique':'▦ Par rayon'
+ $('sort').hidden=!grouped
+ let active=$('nav').querySelector('.active')
+ if(active&&$('nav').clientWidth&&$('nav').scrollWidth>$('nav').clientWidth){
+ let nav=$('nav'),a=active.getBoundingClientRect(),b=nav.getBoundingClientRect();if(a.right>b.right||a.left<b.left)nav.scrollLeft+=a.left-b.left-24
+ }
+ $('agendaBox').hidden=!agenda
+ if(agenda){
+ let selected=lists.find(l=>l.id===$('agendaDest').value)||current
+ $('agendaDest').innerHTML=lists.map(l=>'<option value="'+esc(l.id)+'" '+(l===selected?'selected':'')+'>'+esc(l.name)+'</option>').join('')
+ }
+ $('quick').placeholder=agenda?'Ajouter pour aujourd’hui…':'Ajouter une tâche…'
+ $('syncTime').textContent=cloud.enabled?'Dernière synchro · '+(cloud.last||'en attente'):(temporary?'Session temporaire':'Sur cet appareil')
+ shown=(globalSearch?all:a).filter(({t})=>!q||searchKey(t.text).includes(q)||subs(t).some(([,s])=>searchKey(s.text).includes(q)))
+ if(globalSearch)grouped=false
+ $('sort').hidden=!grouped;$('group').hidden=agenda||!shopping(current)||globalSearch
+ $('mode').hidden=agenda||!shopping(current)||globalSearch&&!big
+ if(globalSearch)$('syncTime').textContent=shown.length+' résultat(s) · toutes les listes'
+ 
+ function row(x){
+ let {t,i,l}=x,j=shown.indexOf(x),late=t.due&&(t.due.slice(0,10)<day()||t.due.length>10&&new Date(t.due)<new Date())
+ let tags=[t.rule?'↻ '+(periods[t.rule]||'Jours choisis'):'',t.lead?'◷ '+(leads[t.lead]||''):'',(agenda||globalSearch)?esc(l.name):'',t.due?(late&&!t.done?'En retard · ':'')+esc(dueName(t.due)):''].filter(Boolean).join(' · ')
+ return '<div class="task entry" data-j="'+j+'" '+(!agenda&&!big&&!grouped&&!q?'draggable=true ondragstart="drag='+i+'" ondragover="event.preventDefault()" ondrop="event.preventDefault();move(drag,'+i+')"':'')+'>'+(grouped&&!t.done?'<button class=grip title="Changer de rayon" onpointerdown="grab(event,'+j+')" onclick="if(event.detail===0)choose('+j+')">⠿</button>':'')+'<input type=checkbox aria-label="Cocher" '+(t.done?'checked':'')+' onchange="complete('+j+')"><button class=grow dir=auto onclick="'+(big?'complete':'editRow')+'('+j+')">'+(t.priority==='yes'?'<span class=star title="Prioritaire">★ </span>':'')+esc(t.text)+(tags?'<small class="'+(late&&!t.done?'late':'')+'">'+tags+'</small>':'')+'</button>'+('')+'<button aria-label="Actions" onclick="editRow('+j+')">⋯</button></div>'+details(t,j)
+ }
+ let html='',pending=shown.filter(x=>!x.t.done).sort((a,b)=>Number(b.t.priority==="yes")-Number(a.t.priority==="yes")),done=shown.filter(x=>x.t.done)
+ if(grouped){let left=pending.filter(x=>aisle(x.t)===sections.at(-1)[0]).length;if(left)html='<button class=primary onclick="choose(0,true)">Classer rapidement · '+left+'</button>';for(let name of order()){let g=pending.filter(x=>aisle(x.t)===name);if(g.length)html+='<h3 data-aisle="'+esc(name)+'">'+name+' · '+g.length+'</h3>'+g.map(row).join('')}}else html=pending.map(row).join('')
+ if(done.length)html+='<div class="row finished"><button class=grow onclick="hiddenDone=!hiddenDone;draw()">'+(hiddenDone?'▸':'▾')+' Terminées · '+done.length+'</button>'+(!q?'<button id=clear onclick="clearDone()">Effacer</button>':'')+'</div>'+(!hiddenDone?done.map(row).join(''):'')
+ $('items').innerHTML=html||'<div id=empty>'+(q?'Aucun résultat':agenda?'Aucune échéance en attente aujourd’hui.':'<b>Votre liste est prête à remplir</b><p>Collez un message ou ajoutez les articles un par un.</p><button onclick="paste(1)">Essayer un exemple</button>')+'</div>'
+ $('actions').innerHTML=globalSearch?'':(undoState?'<button onclick="undo()">↶ Annuler</button>':'')+(!agenda&&r?'<button onclick="share()">Partager le reste</button>':'')+(a.length>r?'<button onclick="resetDone()">Tout décocher</button>':'')
+ if(big&&!globalSearch)bindGestures()
+}
+function seeToday(){$('agendaDest').innerHTML='';agenda=true;$('allLists').checked=false;$('find').value='';draw()}
+function bindGestures(){
+ document.querySelectorAll('.entry').forEach(el=>{
+ let x,y,tm,held=false,j=+el.dataset.j
+ el.ontouchstart=e=>{if(e.target.closest(".grip"))return;let p=e.touches[0];x=p.clientX;y=p.clientY;held=false;tm=setTimeout(()=>{held=true;editRow(j)},600)}
+ el.ontouchmove=e=>{let p=e.touches[0];if(Math.abs(p.clientX-x)+Math.abs(p.clientY-y)>10)clearTimeout(tm)}
+ el.ontouchcancel=()=>clearTimeout(tm)
+ el.ontouchend=e=>{if(e.target.closest(".grip"))return;clearTimeout(tm);let p=e.changedTouches[0];if(held){e.preventDefault();return}if(x-p.clientX>95&&Math.abs(p.clientY-y)<32){e.preventDefault();dropRow(j)}}
+ el.oncontextmenu=e=>e.preventDefault()
+ })
+}
+function edit(i,l=current){
+ let a=l.tasks,t=a[i],[d,h]=(t.due||'').split('T')
+ modal(head('Modifier la tâche')+'<textarea id=txt rows=2>'+esc(t.text)+'</textarea><b>Échéance</b><div class="row wrap"><input type=date aria-label="Date" id=date class=grow value="'+esc(d)+'"><input type=time aria-label="Heure" id=hour value="'+esc(h||'')+'"></div><section id=dates></section><label>Rayon<select id=sector><option value="">Automatique</option>'+sections.map(([x])=>'<option '+(x===t.aisle?'selected':'')+'>'+x+'</option>').join('')+'</select></label><label class=row><input type=checkbox id=learn checked>Mémoriser ce rayon pour cet article</label><section><button id=up>↑ Monter</button><button id=down>↓ Descendre</button><button id=del>Supprimer</button></section><footer><button class="primary grow" id=ok>Enregistrer</button></footer>')
+ $('txt').insertAdjacentHTML('afterend','<section id=destination><label class=grow>Liste<select id=moveTo>'+listOptions(l)+'</select></label><label class=row><input type=checkbox id=priority '+(t.priority==='yes'?'checked':'')+'>★ Prioritaire</label></section>')
+ let commitSteps=editor(t,l),readDates=editDates(t)
+ targets(l)
+ for(let [name,n] of [['Aujourd’hui',0],['Demain',1],['Week-end',(6-new Date().getDay()+7)%7],['Sans date',-1]]){
+ let b=document.createElement('button');b.textContent=agenda&&n===1?'Reporter à demain':name;b.title=b.textContent;b.onclick=()=>{$('date').value=n<0?'':day(n);if(n<0){$('hour').value='';$('lead').value=$('rule').value='';$('rule').onchange()}};$('dates').append(b)}
+ $('hour').onchange=()=>{if(!$('date').value)$('date').value=day()}
+ for(let [id,n] of [['up',-1],['down',1]]){let j=i+n;while(a[j]&&a[j].done!==t.done)j+=n;$(id).disabled=!a[j]||agenda||!!$('find').value||(shopping(l)&&l.group==='yes');$(id).onclick=()=>{move(i,j);closeBox()}}
+ $('del').onclick=()=>{change(()=>trash.push({...fresh(l.name),tasks:a.splice(i,1),origin:l.id}));closeBox();toast('Tâche retirée')}
+ $('ok').onclick=()=>{if(!$('txt').value.trim())return
+ let dates18=readDates();if(!dates18)return
+ let dest=lists[+$('moveTo').value]
+ change(()=>{t.priority=$('priority').checked?'yes':''
+ if(dest!==l){a.splice(i,1);dest.tasks.push(t)}
+ t.text=$('txt').value.trim();t.updated=Date.now();t.due=$('date').value?$('date').value+($('hour').value?'T'+$('hour').value:''):''
+ commitSteps();Object.assign(t,dates18)
+ if(t.rule)for(let [,s] of subs(t))s.slot=t.due
+ if(!shopping(dest)){if(dest!==l)t.aisle="";return}
+ let old=t.aisle||'';t.aisle=$('sector').value
+ if($('learn').checked&&old!==t.aisle){let rules=JSON.parse(dest.rules||'{}'),k=':'+norm(t.text);if(t.aisle)rules[k]=t.aisle;else delete rules[k];dest.rules=JSON.stringify(rules)}
+ });closeBox();if(dest!==l)toast('Déplacée vers '+dest.name);else if(agenda&&t.due?.slice(0,10)>day())toast('Reportée · '+dueName(t.due)+' · '+l.name)}
+}
+function quickMode(on){
+ compact=on;document.body.classList.toggle('compact',on)
+ $('mini').textContent=on?'Agrandir':'Quick';$('pin').hidden=!on
+ if(on){$('quick').focus();if(prefs.clip&&!$('box').open)send('peek')}
+ else $('hint').hidden=true
+}
+function importText(v){if(!v)return;agenda=false;draw();paste();$('source').value=v;reparse();$('hint').hidden=true;clipText=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&compact&&!$('box').open){e.preventDefault();send('hideQuick')}})
+document.addEventListener('paste',e=>{if($('box').open||e.target===$('find'))return;let v=e.clipboardData?.getData('text/plain');if(v&&(compact||parse(v).length>1)){e.preventDefault();importText(v)}})
+function wake(){if(phone)send('wake',document.body.classList.contains('big')&&prefs.wake?'1':'0')}
+function options14(){
+ if(win)$('box').insertAdjacentHTML('beforeend','<label class=row><input id=autoClip type=checkbox '+(prefs.clip?'checked':'')+'>Repérer les listes du presse-papiers à l’ouverture de Quick</label>')
+ if(phone)$('box').insertAdjacentHTML('beforeend','<label class=row><input id=keepScreen type=checkbox '+(prefs.wake?'checked':'')+'>Garder l’écran allumé en mode courses</label>')
+ if(win)$('autoClip').onchange=e=>{prefs.clip=e.target.checked;save();$('hint').hidden=true;clipText=''}
+ if(phone)$('keepScreen').onchange=e=>{prefs.wake=e.target.checked;save();wake()}
+}
+setInterval(()=>{if((agenda||renderDate!==day())&&!dragging&&!$('box').open&&!document.hidden)draw()},60000)
+
+function add(){let v=$('quick').value.trim();if(v){change(()=>{let t=task(v);if(agenda&&!t.due)t.due=day();let dest=agenda?lists.find(l=>l.id===$('agendaDest').value)||current:current;dest.tasks.push(t);if(agenda&&t.due.slice(0,10)>day())note("Ajoutée dans "+dest.name+" · "+dueName(t.due))});$('quick').value=$('find').value='';draw();$('quick').focus()}}
+$('quick').onkeydown=e=>{if(e.key==='Enter')add()}
+function toggle(i){change(()=>{let t=current.tasks[i];finish(t,!t.done)})}
+function resetDone(){change(()=>current.tasks.forEach(t=>{if(t.done){finish(t,false)}}))}
+function move(i,j){let a=current.tasks;if(a[i]&&a[j]&&a[i].done===a[j].done&&i!==j)change(()=>a.splice(j,0,a.splice(i,1)[0]));drag=null}
+function manage(){modal(head('Gérer la liste')+'<section><button onclick="reorder()">Ordre des listes</button><button id=rename>Renommer</button><button onclick="styleList()">Couleur et symbole</button><button onclick="create(true)">Type de liste</button>'+(shopping(current)?'<button onclick="arrange()">Ordre des rayons</button>':'')+'<button id=remove>Supprimer la liste</button></section>')}
+$('box').addEventListener('click',e=>{let id=e.target.id;if(id==='rename'){let n=prompt('Nom',current.name)?.trim();if(n)change(()=>{current.kind=shopping(current)?'shop':'todo';current.name=n});closeBox()}
+if(id==='remove'&&confirm('Placer cette liste dans la corbeille ?')){change(()=>{trash.push(current);lists=lists.filter(l=>l!==current);if(!lists.length)lists.push(fresh('Courses'));selectList(0)});closeBox()}})
+function parse(s,sep='auto'){
+let hold=[]
+s=s.replace(/\r/g,'').replace(/^\[?\d{1,2}[:h]\d\d(?:,? \d{1,2}\/\d{1,2}\/\d{2,4})?\]?\s*(?:- )?[^:\n]{1,40}:\s*/gm,'').replace(/https?:\/\/[^\s]+|(?<=\d)[/,](?=\d)/gi,v=>'\uE000'+(hold.push(v)-1)+'\uE001')
+s=s.replace(/(?:^|\s)\d{1,3}[.)]\s+|[✅☐☑•]/g,'\n')
+if(sep==='auto')sep=['/',';','|',','].find(c=>s.includes(c)&&(c!==','||!s.trim().includes('\n')))
+if(sep)s=s.split(sep).join('\n')
+return s.split('\n').map(x=>x.replace(/\uE000(\d+)\uE001/g,(m,i)=>hold[i]??m).trim().replace(/^(?:[-*–—]\s+|\[[ xX]\]\s*)/,'').trim()).filter(Boolean)}
+let draft=[]
+function paste(example){
+modal(head('Coller une liste')+'<textarea id=source rows=4 placeholder="Collez un message WhatsApp, une note…"></textarea><button id=clip>Coller depuis le presse-papiers</button><p style="font-size:13px;margin:6px 0">Vérifiez les lignes cochées. ↑ fusionne deux lignes et ✂ sépare un article. Changer le découpage ou la destination réinitialise les corrections.</p><section><label class=grow>Découpage<select id=sep><option value=auto>Automatique</option><option>/</option><option>,</option><option>;</option><option>|</option><option value="">Par ligne</option><option value=custom>Personnalisé</option></select></label><label class=grow>Destination<select id=dest>'+lists.map((l,i)=>'<option value="'+i+'" '+(l===current?'selected':'')+'>'+esc(l.name)+'</option>').join('')+'<option value=new>＋ Nouvelle liste</option></select></label></section><label hidden id=newKindLabel>Type de liste<select id=newKind><option value=todo>Tâches</option><option value=shop>Courses</option></select></label><input id=custom hidden placeholder="Séparateur"><p id=stats></p><div id=preview></div><footer><button id=commit class="primary grow"></button></footer>')
+if(example)$('source').value="Pain / 1/2 kg de pommes / lait / café / merci"
+$('source').oninput=$('custom').oninput=$('sep').onchange=$('dest').onchange=reparse
+$('clip').onclick=async()=>{if(native)return send('clip');try{$('source').value=await navigator.clipboard.readText();reparse()}catch{$('source').focus();alert('Collez le texte dans la zone avec Ctrl + V ou un appui long.')}} 
+$('commit').onclick=()=>{let a=draft.filter(x=>x.on&&x.text.trim()),l=lists[$('dest').value];if(!l){let n=prompt('Nom de la liste')?.trim();if(!n)return;l=fresh(n);l.kind=$('newKind').value;l.group=shopping(l)?'yes':'no'}
+change(()=>{if(!lists.includes(l))lists.push(l);current=l;agenda=false;for(let x of a){let t=l.tasks.find(t=>t.done&&key(t.text)===key(x.text));if(t){finish(t,false)}else l.tasks.push(task(x.text.trim()))}$('find').value=''});closeBox();note(a.length+' élément(s) traité(s)')}
+reparse();$('source').focus()}
+function reparse(){$('newKindLabel').hidden=$('dest').value!=='new';let sep=$('sep').value;$('custom').hidden=sep!=='custom'
+let completed=new Set((lists[$('dest').value]?.tasks||[]).filter(t=>t.done).map(t=>key(t.text)));let seen=new Set((lists[$('dest').value]?.tasks||[]).filter(t=>!t.done).map(t=>key(t.text)))
+draft=parse($('source').value,sep==='custom'?$('custom').value:sep).map(text=>{let k=key(text),why=seen.has(k)?'Doublon':/^(?:c['’]est tout[ ,]*)?merci(?: beaucoup)?[!. ]*$/i.test(k)?'Politesse':completed.has(k)?'Déjà coché · à réactiver':'';seen.add(k);return {text,on:!why,why}});preview()}
+function preview(){$('preview').innerHTML=draft.map((x,i)=>'<div class=task><input type=checkbox aria-label="Inclure" '+(x.on?'checked':'')+' onchange="draft['+i+'].on=this.checked;tally()"><div class=grow><input style="width:100%" dir=auto value="'+esc(x.text)+'" oninput="draft['+i+'].text=this.value;tally()">'+(detect(x.text)?'<small>'+esc(dueName(detect(x.text)))+'</small>':'')+(x.why?'<small>'+x.why+'</small>':'')+'</div><button title="Scinder" onclick="splitAt('+i+')">✂</button>'+(i?'<button title="Fusionner avec la ligne précédente" onclick="merge('+i+')">↑</button>':'')+'</div>').join('');tally()}
+function merge(i){draft[i-1].text+=' '+draft.splice(i,1)[0].text;preview()}
+function splitAt(i){let a=prompt('Insérez | pour séparer les éléments',draft[i].text)?.split('|').map(s=>s.trim()).filter(Boolean);if(a?.length){draft.splice(i,1,...a.map(text=>({text,on:true})));preview()}}
+function tally(){
+let counts=['Doublon','Déjà','Politesse'].map(k=>draft.filter(x=>x.why?.startsWith(k)).length)
+$('stats').textContent=[(draft.filter(x=>!x.why).length)+' nouveaux',counts[0]+' doublons',counts[1]+' déjà cochés',counts[2]+' formules ignorées'].join(' · ')
+let n=draft.filter(x=>x.on&&x.text.trim()).length;$('commit').disabled=!n;$('commit').textContent='Ajouter ou réactiver · '+n}
+async function share(){let text=current.name+'\n'+current.tasks.filter(t=>!t.done).map(t=>'☐ '+t.text).join('\n')
+if(native)return send('share',text);try{if(navigator.share)return await navigator.share({text});await navigator.clipboard.writeText(text);note('Liste copiée')}catch(e){if(e.name!=='AbortError')modal(head('Copier la liste')+'<textarea rows=8 readonly>'+esc(text)+'</textarea>')}}
+function settings(){settingsBase();options14();deviceOptions()}
+function settingsBase(){modal(head('Options')+'<p>ClipList 1.9 · '+(temporary?'Session temporaire en mémoire.':'Sauvegarde dans ce navigateur.')+' Aucun rappel système sur le Web. Exportez une copie avant de changer de navigateur ou d’effacer ses données.</p><section><button onclick="backup()">Exporter en JSON</button><button onclick="openBackup()">Restaurer un fichier</button><input id=file type=file hidden accept=".json" onchange="restore(this.files[0])"></section><h3>Corbeille</h3>'+(trash.map((l,i)=>'<div class=task><span class=grow>'+esc(l.name)+' · '+l.tasks.length+'<br><small>'+esc(l.tasks[0]?.text||'')+'</small></span><button onclick="recover('+i+')">Restaurer</button></div>').join('')||'<p>La corbeille est vide.</p>')+(trash.length?'<button onclick="purge()">Vider la corbeille</button>':''))}
+function purge(){if(confirm('Vider la corbeille locale ? Des copies peuvent rester dans Google Drive.')){trash=[];undoState=null;save();draw();settings()}}
+function recover(i){change(()=>{let l=trash.splice(i,1)[0],parent=lists.find(x=>x.id===l.origin);if(parent)parent.tasks.push(...l.tasks);else{delete l.origin;lists.push(l)}current=parent||l});settings()}
+function backup(){if(native)return send("export",JSON.stringify(state()));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state(),null,2)],{type:'application/json'}));a.download='ClipList-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function restore(f){return restore19(f)}
+function openBackup(){if(native)send('import');else $('file').click()}
+const rand=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
+let cloud={device:rand(),records:{},clock:0,client:'',enabled:false,dirty:true},access='',expiry=0,running=false,job,req=0,waiting=new Map(),statusText='',cancel=false
+function flat(ls){
+ let m={}
+ for(let l of ls){
+  m['L'+l.id]={name:l.name,...Object.fromEntries(['icon','tint','order','rules','kind'].map(k=>[k,l[k]||'']))}
+  l.tasks.forEach((t,i)=>m['T'+t.id]={text:t.text,done:t.done,parent:l.id,pos:i,rule:t.rule||"",anchor:t.anchor||"",lead:t.lead||"",sound:t.sound||"",due:t.due||"",priority:t.priority||"",aisle:t.aisle||"",...stepFields(t)})
+ }
+ return m
+}
+function track(){
+ let now=flat(lists),stamp=[Math.max(Date.now(),cloud.clock+1),cloud.device]
+ function set(row,k,v){if(!row[k]&&v==="")return;if(row[k]?.[2]!==v){row[k]=[...stamp,v];cloud.clock=stamp[0];cloud.dirty=true}}
+ for(let [id,v] of Object.entries(now)){
+  let row=cloud.records[id]??={}
+  set(row,'alive',true)
+  for(let [k,x] of Object.entries(v))set(row,k,x)
+ }
+ for(let [id,row] of Object.entries(cloud.records))if(!now[id])set(row,'alive',false)
+}
+function combine(out,remote){
+ if(remote.format!==2||!remote.records)throw Error('Format distant incompatible')
+ for(let [id,fields] of Object.entries(remote.records)){
+  if(!/^[LT][\w.-]{1,120}$/.test(id))throw Error('Identifiant invalide')
+  let keys=id[0]==='L'?{alive:'boolean',name:'string'}:{alive:'boolean',parent:'string',text:'string',done:'boolean',pos:'number'}
+  let extra=id[0]==='L'?['icon','tint','order','rules','kind']:['due','aisle','priority','rule','anchor','lead','sound',...Object.keys(fields).filter(k=>/^sub_[\w.-]{1,120}$/.test(k))]
+  for(let k of extra)if(fields[k])keys[k]='string'
+  let row=out[id]??={}
+  for(let [k,type] of Object.entries(keys)){
+   let a=fields[k],b=row[k]
+   if(!Array.isArray(a)||!Number.isSafeInteger(a[0])||a[0]>Date.now()+86400000||typeof a[1]!=='string'||typeof a[2]!==type)throw Error('Fichier distant invalide')
+   if(!b||a[0]>b[0]||a[0]===b[0]&&a[1]>b[1])row[k]=a
+  }
+ }
+}
+function applyCloud(records){
+ let map=new Map()
+ for(let [id,r] of Object.entries(records))if(id[0]==='L'&&r.alive[2])map.set(id.slice(1),{id:id.slice(1),name:r.name[2],group:lists.find(l=>l.id===id.slice(1))?.group,...Object.fromEntries(["icon","tint","rules","order","kind"].map(k=>[k,r[k]?.[2]||""])),tasks:[]})
+ for(let [id,r] of Object.entries(records))if(id[0]==='T'&&r.alive[2]){
+  let parent=r.parent[2]
+  if(!map.has(parent)){
+   let label=records['L'+parent]?.name?.[2]
+   if(!label)throw Error('Liste distante inconnue')
+   map.set(parent,{id:parent,name:label+' (récupérée)',tasks:[]})
+  }
+  map.get(parent).tasks.push({id:id.slice(1),text:r.text[2],rule:r.rule?.[2]||"",anchor:r.anchor?.[2]||"",lead:r.lead?.[2]||"",sound:r.sound?.[2]||"",due:r.due?.[2]||"",priority:r.priority?.[2]||"",aisle:r.aisle?.[2]||"",steps:readSteps(r),done:r.done[2],updated:Math.max(r.text[0],r.done[0])})
+ }
+ for(let l of map.values())for(let t of l.tasks)if(subs(t).length){
+ if(t.rule)for(let [,s] of subs(t))if(s.slot&&s.slot!==t.due){s.done=false;s.slot=t.due}
+ calc(t)
+ }
+ for(let l of map.values())l.tasks.sort((a,b)=>records['T'+a.id].pos[2]-records['T'+b.id].pos[2]||a.id.localeCompare(b.id))
+ let active=current.id
+ lists=[...map.values()];localOrder();if(!lists.length)lists.push(fresh('Courses'))
+ current=lists.find(l=>l.id===active)||lists[0]
+ for(let r of Object.values(records))for(let v of Object.values(r))cloud.clock=Math.max(cloud.clock,v[0])
+ cloud.records=records;undoState=null;advanceAll();draw()
+}
+function persist(){send('save',JSON.stringify({...state(),cloud,reminders:Calendar18.plan(lists,prefs)}))}
+function label(t){statusText=t;$('cloud').textContent=running?'↻ En cours':!cloud.enabled?'Google Drive':t.startsWith('OK')&&!cloud.dirty?'✓ À jour':'↻ En attente';$('cloud').title=t;$('syncTime').textContent=cloud.enabled?'Dernière synchro · '+(cloud.last||'en attente'):(temporary?'Session temporaire':'Sur cet appareil');if($('info'))$('info').textContent=t}
+function schedule(ms=2000){clearTimeout(job);if(cloud.enabled)job=setTimeout(()=>sync(),ms)}
+function rpc(kind,body='',token=''){
+ let id=++req
+ return new Promise((ok,no)=>{
+ let tm=setTimeout(()=>{waiting.delete(id);no(Error('Délai dépassé'))},kind==="login"?200000:45000)
+ waiting.set(id,r=>{clearTimeout(tm);waiting.delete(id);if(r.code===0)no(Error('Réseau ou stockage indisponible'));else ok(r)})
+ send('rpc',JSON.stringify({id,kind,body,token}))
+ })
+}
+
+const boundary='ClipListBoundary13'
+let touched=Date.now(),lastError=false
+for(let event of ['pointerdown','keydown','scroll'])document.addEventListener(event,()=>{let idle=Date.now()-touched;touched=Date.now();if(idle>300000&&!running)schedule(500)},true)
+async function drive(k,b=''){
+ let r=await rpc(k,b)
+ if(r.code===401)throw Error('Connexion expirée • reconnectez Google')
+ if(r.code!==200&&r.code!==201)throw Error(r.code===400?'Configuration OAuth à vérifier':r.code===403?'Accès refusé ou quota atteint':'Google Drive • '+r.code)
+ return JSON.parse(r.body||'{}')
+}
+async function connect(){
+ if(running||!confirm('Fusionner toutes les listes actives avec le compte Google choisi ? Sauvegardez vos listes avant le premier essai.'))return
+ closeBox();running=true;label('Connexion Google…')
+ try{
+ await drive('login')
+ let me=(await drive('about')).user
+ if(!me?.permissionId||cloud.folder&&cloud.folder!==me.permissionId)throw Error('Compte différent • utilisez le compte initial')
+ cloud.folder=me.permissionId;cloud.enabled=true;cloud.dirty=true;persist()
+ }catch(e){label(e.message);alert(e.message);return}finally{running=false;label(statusText)}
+ await sync(true)
+}
+async function sync(force=false){
+ if(!cloud.enabled||running)return
+ if(!force&&(document.hidden||$('box').open)){schedule(5000);return}
+ running=true;label('Synchronisation…')
+ let next=30000
+ try{
+
+ await drive('session')
+ let me=(await drive('about')).user
+ if(!me?.permissionId||me.permissionId!==cloud.folder)throw Error('Compte différent • synchronisation bloquée')
+ let listing=await drive('list')
+ if(listing.nextPageToken)throw Error('Trop de fichiers Drive')
+ let own='clip-'+cloud.device+'.json',found=false,remote={},etags={}
+ for(let f of listing.files){
+ if(!/^clip-[a-f0-9]{32}\.json$/.test(f.name))continue
+ if(f.name===own){found=f.id;continue}
+ etags[f.id]=f.version
+ if(f.version&&cloud.seen?.[f.id]===f.version)continue
+ combine(remote,await drive('get:'+f.id))
+ }
+ if(dragging||$('box').open){next=4000;label('Reprise après fermeture de la fenêtre');return}
+ let merged=structuredClone(cloud.records);combine(merged,{format:2,records:remote})
+ if(JSON.stringify(merged)!==JSON.stringify(cloud.records)){applyCloud(merged);track();cloud.dirty=true}
+ cloud.seen=etags;persist()
+ if(cloud.dirty||!found){
+ let before=cloud.clock
+ let payload=JSON.stringify({format:2,records:cloud.records})
+ if(found)await drive('put:'+found,payload)
+ else await drive('create','--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:own,parents:['appDataFolder']})+'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n'+payload+'\r\n--'+boundary+'--\r\n')
+ if(before===cloud.clock)cloud.dirty=false
+ persist()
+ }
+ cloud.last=new Date().toLocaleString('fr-BE');persist();label('OK · '+cloud.last)
+ if(cloud.dirty)next=2000;else if(Date.now()-touched>300000)next=300000
+ }catch(e){next=90000;label(e.message+' · données locales conservées')}finally{running=false;label(statusText);schedule(next)}
+}
+async function disconnect(){
+ if(running||!confirm('Déconnecter cet appareil ? Les fichiers Google Drive et les listes locales resteront en place.'))return
+ cloud.enabled=false;access='';expiry=0;persist();schedule();closeBox();label('Déconnecté');await rpc('logout')
+}
+function panel(){
+
+ modal(head('Google Drive')+'<p id=info></p><p>Synchronisation privée des listes dans le dossier masqué de ClipList. Utilisez le même compte sur vos appareils.</p>'+(cloud.enabled?'<p>Dernier succès · '+esc(cloud.last||'Aucun')+'</p><section><button onclick="closeBox();sync(true)">Synchroniser</button><button onclick="disconnect()">Déconnecter</button></section>':'')+(!phone?'<p>Windows · À la première connexion, sélectionnez le JSON du client OAuth de bureau. Il reste sur ce PC.</p>':'')+'<button class=primary onclick="connect()">'+(cloud.enabled?'Reconnecter Google':'Se connecter avec Google')+'</button><p><small>La synchronisation fonctionne au premier plan. La corbeille reste locale. Des données supprimées peuvent rester sur Drive.</small></p>')
+ label(statusText)
+}
+// COMMON START
+// Calendrier local partagé. Aucun accès au DOM ni au stockage.
+const Calendar18=(()=>{
+ const valid=v=>/^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/.test(v)&&Number.isFinite(Date.parse(v))
+ const pad=n=>String(n).padStart(2,'0')
+ const date=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())
+ const atNoon=v=>new Date(v.slice(0,10)+'T12:00')
+ function next(due,rule,anchor,today){
+  if(!rule||!valid(due))return ''
+  let d=atNoon(due),time=due.slice(10),days=rule==='work'?'12345':rule.startsWith('days:')?rule.slice(5):''
+  if(days&&!/^[0-6]{1,7}$/.test(days))return ''
+  if(!days&&!['daily','weekly','monthly','yearly'].includes(rule))return ''
+  let wanted=valid(anchor)?atNoon(anchor).getDate():d.getDate()
+  if(days||rule==='daily'){
+   d.setDate(d.getDate()+1)
+   if(date(d)<today)d=atNoon(today)
+   while(days&&!days.includes(String(d.getDay())))d.setDate(d.getDate()+1)
+  }else{
+   do{
+    if(rule==='weekly')d.setDate(d.getDate()+7)
+    else{
+     d.setDate(1);d.setMonth(d.getMonth()+(rule==='monthly'?1:12))
+     d.setDate(Math.min(wanted,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))
+    }
+    if(d.getFullYear()>9999)return ''
+   }while(date(d)<today)
+  }
+  return date(d)+time
+ }
+ function advance(t,today){
+  if(!t.done||!t.rule)return false
+  let due=next(t.due,t.rule,t.anchor,today)
+  if(!due)return false
+  t.anchor=t.anchor||t.due.slice(0,10)
+  t.due=due;t.done=false;t.updated=Date.now()
+  for(let step of Object.values(t.steps||{}))if(step){step.done=false;step.slot=due}
+  return true
+ }
+ const id=t=>t.id+'@'+t.due+'@'+t.lead
+ function plan(lists,prefs){
+  if(prefs.alertMode==='off')return []
+  const rows=[]
+  for(let l of lists)for(let t of l.tasks){
+   if(t.done||!valid(t.due)||t.due.length!==16||!['0','5','10','15','30','60'].includes(t.lead))continue
+   let mode=prefs.alertMode==='silent'?'silent':['sound','alarm'].includes(t.sound)?t.sound:'silent'
+   rows.push({key:id(t),title:t.text.slice(0,160),label:l.name+' · '+t.due.slice(0,10).split('-').reverse().join('/')+' à '+t.due.slice(11),mode,due:t.due,lead:Number(t.lead)})
+  }
+  return rows.sort((a,b)=>(Date.parse(a.due)-a.lead*60000)-(Date.parse(b.due)-b.lead*60000))
+ }
+ return {next,advance,id,plan,valid}
+})()
+
+const periods={'':'Jamais',daily:'Chaque jour',weekly:'Chaque semaine',work:'Du lundi au vendredi',monthly:'Chaque mois',yearly:'Chaque année',days:'Jours au choix'}
+const leads={'':'Aucun','0':'À l’heure prévue','5':'5 min avant','10':'10 min avant','15':'15 min avant','30':'30 min avant','60':'1 h avant'}
+const sounds={sound:'Son bref',silent:'Silencieux',alarm:'Alarme · 1 min max.'}
+function options18(values){return Object.entries(values).map(([v,s])=>'<option value="'+v+'">'+s+'</option>').join('')}
+function editDates(t){
+ $('dates').insertAdjacentHTML('afterend','<div class=calendar><label>Répéter<select id=rule>'+options18(periods)+'</select></label><div id=week></div><label>Rappel<select id=lead>'+options18(leads)+'</select></label><label id=soundLabel>Signal<select id=sound>'+options18(sounds)+'</select></label><small id=tip></small></div>')
+ let custom=t.rule?.startsWith('days:')
+ $('rule').value=custom?'days':t.rule||'';$('lead').value=t.lead||'';$('sound').value=t.sound||'sound'
+ $('week').innerHTML=['Lu','Ma','Me','Je','Ve','Sa','Di'].map((s,i)=>'<label><input type=checkbox value="'+((i+1)%7)+'" '+(custom&&t.rule.includes((i+1)%7)?'checked':'')+'>'+s+'</label>').join('')
+ const selected=()=>Array.from($('week').querySelectorAll('input:checked'),b=>b.value).join('')
+ function update(){
+  $('week').hidden=$('rule').value!=='days'
+  $('soundLabel').hidden=!$('lead').value
+  $('tip').textContent=($('rule').value?'Cocher passe à la prochaine échéance. ':'')+($('lead').value?('Date et heure requises. Pas de notification sur le Web. '):'')
+ }
+ $('rule').onchange=$('lead').onchange=update;update()
+ return ()=>{
+  let rule=$('rule').value,lead=$('lead').value,d=$('date').value,h=$('hour').value
+  if((rule||lead)&&!d){alert('Choisissez une date pour le rappel ou la répétition.');$('date').focus();return}
+  if(lead&&!h){alert('Choisissez une heure pour le rappel.');$('hour').focus();return}
+  if(rule==='days'){
+   if(!selected()){alert('Sélectionnez au moins un jour.');return}
+   rule+=':'+selected()
+  }
+  if(rule==='work'||rule.startsWith('days:')){
+   let days=rule==='work'?'12345':selected(),dt=new Date(d+'T12:00')
+   if(!days.includes(String(dt.getDay()))){
+    let aligned=Calendar18.next(d,rule,d,d)
+    if(!confirm('Commencer le '+dueName(aligned)+' pour respecter les jours choisis ?'))return
+    $('date').value=d=aligned
+   }
+  }
+  if(lead&&phone&&prefs.alertMode!=='off')send('askAlerts')
+  return {rule,lead,sound:lead?$('sound').value:'',anchor:rule?(rule===t.rule&&d===t.due?.slice(0,10)&&t.anchor?t.anchor:d):''}
+ }
+}
+function advanceAll(){
+ let moved=[]
+ for(let l of lists)for(let t of l.tasks)if(Calendar18.advance(t,day()))moved.push(t)
+ return moved
+}
+const pendingAlerts=new Set()
+function finishAlert(key){
+ if($('box').open){pendingAlerts.add(key);return}
+ let t=lists.flatMap(l=>l.tasks).find(t=>!t.done&&Calendar18.id(t)===key)
+ if(t){change(()=>finish(t,true));if(t.done)toast('Tâche terminée')}
+}
+$('box').addEventListener('close',()=>{if(!$('box').open)for(let k of [...pendingAlerts]){pendingAlerts.delete(k);finishAlert(k)}})
+function platformMessage(op,data){
+ if(op==='finishAlert')finishAlert(data)
+ if(op==='alertStatus'&&$('permissionState'))$('permissionState').textContent=data
+ if(op==='audioStatus'&&$('testInfo'))$('testInfo').textContent=data
+ if(op==='startup'&&$('startup'))$('startup').checked=data==='1'
+}
+function deviceOptions(){
+ $('box').querySelector('h2').parentElement.insertAdjacentHTML('afterend','<section><button onclick="reorder()">Ordre des listes</button></section>'+
+ (native?'<h3>Rappels sur cet appareil</h3><select id=localAlert>'+options18({normal:'Selon la tâche',silent:'Toujours silencieux',off:'Désactivés ici'})+'</select>'+
+ (phone?'<small id=permissionState></small><section><button onclick="send(\'notifications\')">Notifications Android</button><button onclick="send(\'exact\')">Horaires précis</button></section>':'<label class=row><input id=startup type=checkbox>Ouvrir en arrière-plan avec Windows</label><small>Pour les rappels, laissez ClipList ouverte ou réduite près de l’horloge.</small>'):''))
+ if(!native)return
+ $('localAlert').insertAdjacentHTML('afterend','<section><button id=testAlert>Tester le son</button></section><small role=status id=testInfo></small>')
+ $('testAlert').onclick=()=>{$('testInfo').textContent='Test en cours…';send('tryAlert')}
+ if(phone){$('testAlert').insertAdjacentHTML('afterend','<button id=soundSettings>Son des rappels</button>');$('soundSettings').onclick=()=>send('soundSettings')}
+ $('localAlert').value=prefs.alertMode||'normal'
+ $('localAlert').onchange=e=>{prefs.alertMode=e.target.value;if(phone&&prefs.alertMode!=='off')send('askAlerts');save()}
+ if(phone)send('alertStatus')
+ if(win){$('startup').onchange=e=>send('startup',e.target.checked?'on':'off');send('startup','read')}
+}
+function bindTabs(){
+ const nav=$('nav'),buttons=[...nav.querySelectorAll('button')].slice(1,-1)
+ buttons.forEach((b,i)=>{
+  b.classList.add('tab18');b.title='Glisser pour déplacer · appui long sur mobile'
+  b.oncontextmenu=e=>e.preventDefault()
+  b.onpointerdown=e=>{
+   if(e.button!==0||dragging)return
+   let touch=e.pointerType!=='mouse',scrolled=false,active=false,x=e.clientX,y=e.clientY,to=i,loop,timer
+   function start(){
+    if(!b.isConnected)return
+    dragging=active=true;b.classList.add('moving')
+    if(phone)send('pulse')
+    loop=setInterval(()=>{
+     const r=nav.getBoundingClientRect()
+     if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft+=x<r.left+26?-14:x>r.right-26?14:0
+     else if(nav.scrollHeight>nav.clientHeight)nav.scrollTop+=y<r.top+24?-14:y>r.bottom-24?14:0
+     mark()
+    },50)
+   }
+   function mark(){
+    let hit=document.elementFromPoint(x,y)?.closest('.tab18')
+    to=buttons.indexOf(hit)
+    buttons.forEach((v,k)=>v.classList.toggle('drop18',k===to&&k!==i))
+   }
+   if(touch)timer=setTimeout(start,350)
+   b.setPointerCapture(e.pointerId)
+   b.onpointermove=p=>{
+    let dx=p.clientX-x,dy=p.clientY-y
+    if(!active&&(scrolled||Math.hypot(p.clientX-e.clientX,p.clientY-e.clientY)>6)){
+     if(touch){scrolled=true;clearTimeout(timer);nav.scrollLeft-=dx;nav.scrollTop-=dy}
+     else start()
+    }
+    x=p.clientX;y=p.clientY;if(active)mark()
+   }
+   function stop(p){
+    clearTimeout(timer);clearInterval(loop)
+    b.onpointermove=b.onpointerup=b.onpointercancel=b.onlostpointercapture=null
+    if(scrolled&&!active){let prevent=e=>{e.preventDefault();e.stopImmediatePropagation()};b.addEventListener('click',prevent,true);setTimeout(()=>b.removeEventListener('click',prevent,true),350)}
+    if(!active)return
+    active=dragging=false;b.classList.remove('moving');buttons.forEach(v=>v.classList.remove('drop18'))
+    let block=e=>{e.preventDefault();e.stopImmediatePropagation()};nav.addEventListener('click',block,true);setTimeout(()=>nav.removeEventListener('click',block,true),300)
+    if(p.type==='pointerup'&&to>=0&&to!==i)change(()=>{lists.splice(to,0,lists.splice(i,1)[0]);prefs.seq=lists.map(l=>l.id)})
+   }
+   b.onpointerup=b.onpointercancel=b.onlostpointercapture=stop
+  }
+ })
+}
+
+// COMMON END
+function readyCloud(s){
+ if(s?.cloud?.provider==='google13'){cloud=s.cloud;if(!cloud.v18){cloud.seen={};cloud.v18=true}}
+ cloud.provider='google13'
+ if(!s?.cloud)for(let [i,name] of ['Courses','Maison','École'].entries()){
+ let l=lists.find(x=>x.name===name)
+ if(l){let old=l.id;l.id='base'+i;for(let t of trash)if(t.origin===old)t.origin=l.id}
+ }
+ track();if(!win)persist();label(cloud.enabled?'Connexion…':'Mode local');schedule(500)
+}
+$('mini').hidden=!win
+if(!native)$('cloud').hidden=true
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(renderDate!==day()&&!$('box').open)draw();if(native)schedule(500)}})
+
+</script><script src="session.js"></script></html>

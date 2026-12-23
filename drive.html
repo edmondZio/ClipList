@@ -1,0 +1,27 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; img-src 'self' data:; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>ClipList • Google Drive</title><link rel="icon" href="./192.png">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:820px;padding:24px 5% 60px;background:#f4f6f2;color:#152e29;font:16px/1.5 system-ui}header,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{font-weight:750;font-size:23px}header img{border-radius:11px}header a{margin-left:auto;font-size:15px;color:inherit}main{margin-top:32px}h1{font-size:clamp(28px,6vw,38px);letter-spacing:-1px;margin:12px 0}article{border:1px solid #dfe6df;background:white;padding:22px;border-radius:20px;margin-top:18px}button,input{font:inherit;padding:12px 16px;border:1px solid #bccfc8;border-radius:12px;background:white;color:inherit;max-width:100%}input:not([type=checkbox]){width:100%;margin:8px 0}button{cursor:pointer;font-weight:650}button:disabled{opacity:.55;cursor:wait}.primary,button[aria-pressed=true]{background:#11594e;color:white;border-color:#11594e}small,#status{color:#48635e;display:block;margin:10px 0}summary{cursor:pointer;font-weight:650}nav{margin-top:18px;gap:6px}nav button{padding:9px 13px}h2{font-size:22px;margin:0 0 12px}#status{font-weight:600}li{margin:5px 0}section{border-top:1px solid #dde7e0;padding:14px 0}section:last-child{padding-bottom:0}section small{margin:4px 0}section b{white-space:pre-wrap}article,button{overflow-wrap:anywhere}.tag{background:#d7eddf;color:#11594e;border-radius:8px;padding:5px 9px;font-size:14px;font-weight:700}.done b{text-decoration:line-through;opacity:.65}[hidden]{display:none!important}
+@media(prefers-color-scheme:dark){body{background:#102722;color:#edf6f1}article,button,input{background:#193932;border-color:#39544d}small,#status{color:#bfd8d0}section{border-color:#39544d}}
+</style>
+<header><img width="40" src="./192.png" alt="">ClipList<a href="./">Accueil</a></header>
+<main><span class="tag">Lecture seule</span><h1>Mes listes Google Drive</h1>
+<article id="setup">
+<details id="config" open><summary>Configuration du client Web</summary>
+<p>Dans le projet Google Cloud de ClipList, crée un client OAuth « Application Web ». Ajoute cette origine JavaScript autorisée.</p>
+<code id="origin"></code>
+<p><label>ID client Web public<input id="client" autocomplete="off" spellcheck="false" placeholder="…apps.googleusercontent.com"></label>
+<small>Ne colle ni fichier JSON, ni secret, ni mot de passe.</small>
+<label><input id="remember" type="checkbox"> Mémoriser uniquement cet ID dans ce navigateur</label></p>
+</details>
+<p>Choisis le même compte que dans ClipList. L’autorisation Google permet de gérer les données privées de l’application. Cet aperçu effectue uniquement des lectures.</p>
+<button class="primary" id="login">Se connecter avec Google</button>
+<small>Le module Google se charge uniquement à ta demande. Si nécessaire, clique une seconde fois pour choisir ton compte.</small>
+</article>
+<p role="status" id="status"></p>
+<div id="session" hidden><div class="line"><button id="refresh">Actualiser via Google</button><button id="quit">Fermer la session</button></div>
+<small>Instantané en mémoire. Aucun changement ne sera envoyé. Fermer cette page ne déconnecte pas ton compte Google du navigateur.</small>
+<input type="search" id="search" placeholder="Chercher dans la liste" aria-label="Chercher dans la liste" autocomplete="off">
+<nav id="tabs"></nav><article id="rows"></article></div></main>
+<script src="merge.js"></script><script src="drive.js"></script></html>
