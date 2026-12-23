@@ -1,3 +1,5 @@
+const personal=location.hash==='#personal'
+const space='cliplist-web19:'+new URL('./',location.href).pathname+(personal?'google':'')
 const temporary=location.hash==='#temp'
 let revision=0, queue=Promise.resolve(), pending=0, failed=false, changed=false, activeSession=false, channel
 const indicator=$('storage19')
@@ -34,11 +36,12 @@ function error19(message){
  document.getElementById('issue19').textContent=message
  $('rescue19').showModal()
 }
-function save19(){
+function save19(internalSave=false){
  if(!activeSession||failed)return
  changed=true
  if(temporary){status19('En mémoire · export conseillé');return}
  const snapshot=structuredClone(state())
+ if(personal){snapshot.web=structuredClone(webState);if(!internalSave)planSync()}
  pending++
  status19('Enregistrement…')
  queue=queue.then(()=>failed?null:new Promise((ok,no)=>{
@@ -54,10 +57,11 @@ function save19(){
   tx.oncomplete=()=>{revision++;channel?.postMessage(revision);ok()}
  })).catch(e=>error19(e.message)).finally(()=>{
   pending--
-  if(!pending&&!failed)status19('Enregistré sur cet appareil')
+  if(!pending&&!failed)status19(personal?'Copie Google enregistrée ici':'Enregistré sur cet appareil')
  })
 }
 async function restore19(file){
+ if(personal)return alert('Restauration disponible dans les listes locales uniquement.')
  if(!file||failed)return
  try{
   if(file.size>16*1024*1024)throw Error()
@@ -74,7 +78,7 @@ async function restore19(file){
 async function open19(){
  if(!temporary){
   db=await new Promise((ok,no)=>{
-   const r=indexedDB.open('cliplist-web19:'+new URL('./',location.href).pathname,1)
+   const r=indexedDB.open(space,1)
    r.onupgradeneeded=()=>r.result.createObjectStore('states')
    r.onerror=r.onblocked=()=>no(Error())
    r.onsuccess=()=>ok(r.result)
@@ -85,15 +89,17 @@ async function open19(){
    tx.oncomplete=()=>ok(r.result)
    tx.onabort=no
   })
-  if(row){load(check19(row.value));revision=row.rev}
+  if(row){if(personal)webState=row.value.web;load(check19(row.value));revision=row.rev}
   if(typeof BroadcastChannel==='function'){
-   channel=new BroadcastChannel('cliplist-web19:'+new URL('./',location.href).pathname)
+   channel=new BroadcastChannel(space)
    channel.onmessage=e=>{if(e.data>revision)error19('Une autre fenêtre a enregistré des changements.')}
   }
  }
  draw();activeSession=true
  $('waiting19').close()
- status19(temporary?'Session temporaire · en mémoire':'Stockage local · cet appareil')
+ status19(temporary?'Session temporaire · en mémoire':personal?'Espace Google personnel':'Stockage local · cet appareil')
+ if(personal)personalStart()
+ if(personal||temporary)$('leave19').textContent='Retour au local'
 }
 function blocked19(){
  $('why19').textContent='ClipList est déjà ouvert. Termine tes modifications et ferme l’autre fenêtre avant de reprendre ici.'
@@ -102,7 +108,7 @@ function blocked19(){
 async function begin19(){
  try{
   if(temporary||!navigator.locks)return await open19()
-  await navigator.locks.request('cliplist-web19:write:'+location.pathname,{ifAvailable:true},async lock=>{
+  await navigator.locks.request(space+':write',{ifAvailable:true},async lock=>{
    if(!lock)return blocked19()
    await open19()
    await new Promise(resolve=>window.addEventListener('pagehide',resolve,{once:true}))
@@ -115,12 +121,14 @@ async function begin19(){
 for(const id of ['waiting19','rescue19'])$(id).oncancel=e=>e.preventDefault()
 $('waiting19').showModal()
 $('retry19').onclick=()=>location.reload()
-$('leave19').onclick=async()=>{await queue;if(!failed)location.replace('./')}
+$('leave19').onclick=async()=>{await queue;if(failed)return;if(personal||temporary)location.replace('./');else $('choices').showModal()}
 $('copy19').onclick=backup
 $('reload19').onclick=()=>{if(confirm('Abandonner la version en mémoire et relire le stockage ?')){failed=false;changed=false;location.reload()}}
 window.addEventListener('beforeunload',e=>{if(pending||failed||temporary&&changed){e.preventDefault();e.returnValue=true}})
 window.addEventListener('pagehide',()=>{document.body.hidden=true;db?.close();channel?.close()})
 window.addEventListener('pageshow',e=>{if(e.persisted){changed=false;failed=false;location.replace('./')}})
 for(const name of ['keydown','paste'])window.addEventListener(name,e=>{if(!activeSession||failed)e.stopPropagation()},true)
-if(['#temp','#local'].includes(location.hash))begin19()
-else location.replace('./')
+$('closeModes').onclick=()=>$('choices').close()
+begin19()
+
+window.addEventListener('hashchange',()=>location.reload())

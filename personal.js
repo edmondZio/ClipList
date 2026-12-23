@@ -1,0 +1,191 @@
+'use strict'
+let webState=null
+const personalDrive=(()=>{
+ const client='1022876926767-54ktuek958chf7v2fphdobgurdn716uk.apps.googleusercontent.com'
+ const scope='https://www.googleapis.com/auth/drive.appdata'
+ let token='',validUntil=0,busy=false,timer,block=false,loading=false
+ const feedback=s=>$('feedback').textContent=s
+ const live=()=>token&&Date.now()<validUntil
+ const eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y)
+ const dirty=()=>!!webState&&!eq(webState.base,flat(lists))
+ function controls(){
+  $('update').disabled=busy||loading
+  $('forget').disabled=busy
+  $('leave19').disabled=busy
+  $('update').textContent=live()?'Actualiser':webState?'Reconnecter':'Se connecter'
+  $('forget').hidden=!webState
+  $('personalBar').hidden=false
+  for(const el of document.querySelectorAll('header,main'))el.hidden=!webState
+ }
+ function prepare(){
+  if(loading||window.google?.accounts?.oauth2)return
+  loading=true;controls()
+  const script=document.createElement('script')
+  script.src='https://accounts.google.com/gsi/client'
+  script.onload=()=>{loading=false;controls()}
+  script.onerror=()=>{loading=false;controls();feedback('Hors connexion · Réessaie une fois en ligne.')}
+  document.head.append(script)
+ }
+ function login(){
+  if(busy||failed)return
+  if(live())return run(true)
+  if(!window.google?.accounts?.oauth2){prepare();return}
+  busy=true;controls();feedback('Autorisation Google…')
+  function denied(){busy=false;token='';controls();feedback('Connexion interrompue. Réessaie.')}
+  try{
+   google.accounts.oauth2.initTokenClient({client_id:client,scope,include_granted_scopes:false,
+    ...(webState?.email?{login_hint:webState.email,prompt:''}:{prompt:'select_account'}),
+    error_callback:denied,callback:r=>{
+     if(!r.access_token||!r.scope?.split(' ').includes(scope))return denied()
+     token=r.access_token;validUntil=Date.now()+1000*(Number(r.expires_in||3600)-60)
+     busy=false;run(true)
+    }}).requestAccessToken()
+  }catch{denied()}
+ }
+ function conflict(){
+  block=true
+  $('resolve05').hidden=false
+  throw Error('Conflit · Envoi suspendu. Exporte ta copie avant de reprendre Drive.')
+ }
+ function mergeChanges(remote){
+  const base=webState.base,now=flat(lists),old=webState.records
+  const out=structuredClone(remote)
+  let stamp=Date.now(),modified=false
+  for(const row of Object.values(remote))for(const v of Object.values(row))stamp=Math.max(stamp,v[0]+1)
+  if(stamp>Date.now()+86399000)throw Error('Horloge à vérifier.')
+  function set(row,k,v){if(row[k]?.[2]!==v){row[k]=[stamp,webState.device,v];modified=true}}
+  for(const id of new Set([...Object.keys(base),...Object.keys(now)])){
+   const a=base[id],b=now[id],r=remote[id],prior=old[id]
+   if(eq(a,b))continue
+   if(a&&prior&&!r)conflict()
+   if(!b){
+    if(!r||!r.alive[2])continue
+    if(!eq(prior,r))conflict()
+    set(out[id],'alive',false);continue
+   }
+   if(a&&prior&&prior.alive[2]&&!r?.alive[2])conflict()
+   if(!a&&r?.alive[2]&&!prior)conflict()
+   if(r&&prior&&a&&((b.parent!==a.parent&&r.pos?.[2]!==prior.pos?.[2])||(b.pos!==a.pos&&r.parent?.[2]!==prior.parent?.[2])))conflict()
+   const row=out[id]??={}
+   if(!a&&prior&&!eq(prior,r))conflict()
+   set(row,'alive',true)
+   const edits=Object.keys(b).filter(k=>!a||a[k]!==b[k])
+   const related=k=>['due','rule','anchor','done','lead','sound'].includes(k)||k.startsWith('sub_')
+   if(r&&prior&&edits.some(related)&&Object.keys(r).some(k=>related(k)&&r[k][2]!==prior[k]?.[2]&&r[k][2]!==b[k]&&(!k.startsWith('sub_')||edits.some(e=>!e.startsWith('sub_')))))conflict()
+   for(const k of edits){
+    if(a&&r&&r[k]?.[2]!==prior?.[k]?.[2]&&r[k]?.[2]!==b[k])conflict()
+    if(b[k]!==''||row[k])set(row,k,b[k])
+   }
+   if(id.startsWith('T')&&remote['L'+b.parent]?.alive[2]===false&&base['L'+b.parent])conflict()
+  }
+  for(const [id,r] of Object.entries(out))if(id.startsWith('T')&&r.alive[2]&&!out['L'+r.parent[2]]?.alive[2])conflict()
+  return {out,modified}
+ }
+ function validate(records){
+  const previous=state(),undo=undoState,recordsBefore=cloud.records
+  try{
+   const copy={};combine(copy,{format:2,records})
+   for(const [id,row] of Object.entries(records)){
+    if(Object.keys(row).some(k=>!Object.hasOwn(copy[id],k)))throw Error('Format non pris en charge.')
+    if(id.startsWith('T')&&row.alive[2]&&!records['L'+row.parent[2]]?.alive[2])throw Error('Liste supprimée avec des tâches actives. Vérifie depuis le PC.')
+   }
+   applyCloud(copy);check19(state())
+  }finally{load(previous);undoState=undo;cloud.records=recordsBefore;draw()}
+ }
+ async function publish(result,records,signal){
+  const name='clip-'+webState.device+'.json',matches=[...result.files].filter(([,n])=>n===name)
+  if(matches.length>1||webState.file&&webState.file!==matches[0]?.[0])throw Error('Réplique Web absente ou ambiguë. Envoi bloqué.')
+  const id=matches[0]?.[0],json=JSON.stringify({format:2,records}),boundary='clip'+rand()
+  if(new Blob([json]).size>4900000)throw Error('Réplique trop volumineuse. Export conseillé.')
+  const meta=JSON.stringify({name,parents:['appDataFolder']})
+  const body=id?json:'--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+meta+'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n'+json+'\r\n--'+boundary+'--\r\n'
+  const r=await fetch('https://www.googleapis.com/upload/drive/v3/files'+(id?'/'+encodeURIComponent(id)+'?uploadType=media':'?uploadType=multipart')+'&fields=id',{
+   method:id?'PATCH':'POST',headers:{Authorization:'Bearer '+token,'Content-Type':id?'application/json; charset=UTF-8':'multipart/related; boundary='+boundary},body,signal,credentials:'omit',redirect:'error',cache:'no-store'})
+  if(!r.ok)throw Error(r.status+' · Écriture refusée. Copie locale conservée.')
+  const written=(await r.json()).id
+  if(!written||id&&written!==id)throw Error('Confirmation Drive absente. Actualise avant de poursuivre.')
+  return written
+ }
+ function schedule(ms){
+  clearTimeout(timer)
+  if(live()&&!block&&!failed)timer=setTimeout(()=>run(false),ms)
+ }
+ function plan(){
+  if(!webState)return
+  if(dirty())feedback(live()?'Envoi en attente…':'Modifications locales · Reconnecte-toi pour envoyer.')
+  schedule(dirty()?2200:90000)
+ }
+ async function run(manual=false,discard=false){
+  if(busy||failed||!personal)return
+  if(!live()){controls();feedback('Reconnecte-toi pour synchroniser.');return}
+  if(!manual&&(document.hidden||$('box').open||dragging)){schedule(30000);return}
+  if(block&&!discard)return feedback('Conflit · Utilise Résoudre.')
+  busy=true;feedback('Synchronisation…');controls();clearTimeout(timer)
+  const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),60000)
+  let delay=90000
+  try{
+   await queue
+   const rev=revision
+   const data=await driveRead(token,abort.signal,feedback,webState?.account)
+   if(failed||pending||revision!==rev||$('box').open||dragging){feedback('Reprise après modification…');delay=4000;return}
+   if(!data.count)throw Error('Aucune réplique ClipList. Vérifie le compte et la synchro native.')
+   if(!Object.keys(data.records).some(k=>k.startsWith('L')&&data.records[k].alive[2]))throw Error('Aucune liste active, sauvegarde conservée.')
+   validate(data.records)
+   const first=!webState
+   let records=data.records,file=webState?.file
+   if(!first&&!discard){
+    if(webState.file&&data.files.get(webState.file)!=='clip-'+webState.device+'.json')throw Error('Réplique Web absente. Copie conservée.')
+    if(Object.keys(webState.records).some(id=>!data.records[id]))throw Error('Instantané incomplet. Copie locale conservée.')
+    const {out,modified}=mergeChanges(records)
+    if(modified){
+     if(!navigator.locks)throw Error('Écriture indisponible sur ce navigateur sans verrou inter-onglets.')
+     validate(out)
+     document.querySelector('main').inert=true;document.querySelector('header').inert=true
+     feedback('Envoi à Google Drive…')
+     file=await publish(data,out,abort.signal)
+     records=out
+    }
+   }
+   if(failed||pending||revision!==rev){delay=3000;return}
+   if(first||discard||!eq(webState.records,records)){
+    if(first||discard){trash=[];prefs={};agenda=false;lists=[];current={id:''}}
+    applyCloud(records)
+    webState={account:data.account,email:data.email,device:webState?.device||rand(),records,base:flat(lists),file}
+    save19(true);await queue
+   }
+   block=false;$('resolve05').hidden=true
+   feedback(data.email+' · À jour à '+new Date().toLocaleTimeString('fr-BE'))
+  }catch(e){
+   delay=180000
+   if(e.message.startsWith('401')||e.message.startsWith('Compte différent'))token=''
+   feedback(e.name==='AbortError'||e.name==='TypeError'?'Réseau ou données indisponibles · Copie locale conservée.':e.message)
+  }finally{
+   clearTimeout(timeout);document.querySelector('main').inert=false;document.querySelector('header').inert=false
+   busy=false;controls();schedule(delay)
+  }
+ }
+ async function forget(){
+  if(busy||failed)return
+  if(dirty()){feedback('Modifications non envoyées. Exporte-les avant de déconnecter.');backup();if(!confirm('Une copie a été proposée. Abandonner les modifications Web non envoyées ?'))return}
+  if(!confirm('Retirer les listes Google de ce navigateur ? Les listes Drive et locales restent intactes.'))return
+  clearTimeout(timer);token='';activeSession=false;await queue
+  const tx=db.transaction('states','readwrite');tx.objectStore('states').clear()
+  tx.oncomplete=()=>location.replace('./');tx.onabort=()=>location.reload()
+ }
+ function start(){
+  $('update').onclick=login;$('forget').onclick=forget
+  $('resolve05').onclick=()=>{
+   if(!live()){login();return}
+   backup()
+   if(confirm('Vérifie ton export avant de continuer. Remplacer la copie Web par Drive et abandonner les changements en conflit ?'))run(true,true)
+  }
+  controls();feedback(webState?webState.email+' · Copie hors ligne. Reconnecte-toi pour synchroniser.':'PC personnel · Les listes Google seront conservées sur cet appareil.')
+  prepare()
+  window.addEventListener('online',()=>{if(live())schedule(1000);else prepare()})
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&live())schedule(2000)})
+  window.addEventListener('pagehide',()=>{token='';clearTimeout(timer)})
+ }
+ return {start,plan}
+})()
+function personalStart(){personalDrive.start()}
+function planSync(){personalDrive.plan()}

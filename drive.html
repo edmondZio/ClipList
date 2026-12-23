@@ -16,6 +16,7 @@ h1,h2{margin:0;letter-spacing:-.7px;overflow-wrap:anywhere}h1{font-size:30px}art
 @media(max-width:730px){header{padding:9px 0;gap:6px;margin-bottom:7px}aside{margin-bottom:7px}body:not(.big) article{padding:12px 15px;border-radius:17px}body:not(.big) h1{font-size:23px}#bar{margin:5px 0 8px}article #count{font-size:14px}#count+progress{display:block}main>div>section{margin:10px 0}#syncTime{font-size:12px}#theme{min-width:36px}header strong{font-size:17px}header svg{width:32px;height:32px}#searchBar{margin:6px 0}.entry small{font-size:12px}}
 #agendaBox{display:flex;align-items:center;gap:12px;margin:12px 0 0;color:var(--mut);font-size:14px}#agendaDest{flex:1;min-width:0;padding:7px}.entry .star{font-size:18px}.calendar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0}.calendar label{min-width:0;font-size:14px}.calendar select{font-size:14px;padding:8px}.calendar small,#week{grid-column:1/-1}#week{display:flex;justify-content:space-between}#week label{display:grid;justify-items:center;gap:4px}#week input{margin:0;width:22px;height:22px}.tab18{touch-action:none;user-select:none;cursor:grab}.tab18.moving{opacity:.55}.tab18.drop18{box-shadow:inset 0 0 0 3px #79b745;background:var(--wash)}#permissionState{display:block;color:var(--mut)}
 #bar19{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px}#bar19 button{font-size:14px;padding:6px 12px}dialog a{color:inherit}dialog::backdrop{background:#10241eda}
+.choice{display:block;text-decoration:none;padding:14px;border:1px solid var(--line);border-radius:12px;margin:17px 0 6px;font-weight:650}#choices .primary{color:#18342a}#personalBar:not([hidden]){display:flex;gap:6px;align-items:center;flex-wrap:wrap}#feedback{flex:1;min-width:120px;overflow-wrap:anywhere;font-size:14px}#personalBar button{font-size:13px}#bar19{flex-wrap:wrap}#storage19{flex:1;min-width:120px}footer#webfoot{font-size:12px;color:var(--mut);margin:32px 0}
 
 #top{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:12px;color:var(--mut);font-size:14px}
 #status{overflow-wrap:anywhere}#top a{color:inherit;text-decoration:none;padding:9px 13px;border:1px solid var(--line);background:var(--paper);border-radius:12px}
@@ -35,8 +36,8 @@ h1,h2{margin:0;letter-spacing:-.7px;overflow-wrap:anywhere}h1{font-size:30px}art
 <body><div id="top"><span id="status" role="status"></span><a href="./">Accueil</a></div>
 <header><img width="37" style="border-radius:11px" src="./192.png" alt=""><strong>ClipList</strong>
 <button id="theme" aria-label="Changer le thème">☾</button><button id="refresh" hidden>Actualiser</button><button id="quit" hidden>Quitter</button></header>
-<div id="setup"><small>GOOGLE DRIVE</small><h1>Retrouve tes listes</h1>
-<p>Choisis le compte utilisé sur ton téléphone ou ton PC.</p>
+<div id="setup"><small>GOOGLE DRIVE</small><h1>Session éphémère</h1>
+<p>Sur un ordinateur public, utilise une fenêtre privée et ferme-la après consultation.</p>
 <button class="primary" id="login">Se connecter avec Google</button>
 <small>Lecture seule · L’autorisation Google permet de gérer les données de ClipList. Cet aperçu se limite à les consulter en mémoire.</small></div>
 <main id="session" hidden><aside id="tabs" aria-label="Mes listes"></aside><div>
@@ -45,4 +46,4 @@ h1,h2{margin:0;letter-spacing:-.7px;overflow-wrap:anywhere}h1{font-size:30px}art
 <input type="search" id="search" placeholder="Chercher dans la liste" aria-label="Chercher dans la liste" autocomplete="off">
 <div id="rows"></div><small>Quitter efface cette vue. Ton compte Google peut rester connecté dans le navigateur.</small>
 </div></main>
-<script src="merge.js"></script><script src="drive.js"></script></body></html>
+<script src="merge.js"></script><script src="transport.js"></script><script src="drive.js"></script></body></html>
