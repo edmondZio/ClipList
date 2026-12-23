@@ -118,16 +118,16 @@ const personalDrive=(()=>{
  async function run(manual=false,discard=false){
   if(busy||failed||!personal)return
   if(!live()){controls();feedback('Reconnecte-toi pour synchroniser.');return}
-  if(!manual&&(document.hidden||$('box').open||dragging)){schedule(30000);return}
+  if(!manual&&(document.hidden||Pieces.pause()||dragging)){schedule(30000);return}
   if(block&&!discard)return feedback('Conflit · Utilise Résoudre.')
-  busy=true;feedback('Synchronisation…');controls();clearTimeout(timer)
+  busy=true;Pieces.status('Synchronisation…');feedback('Synchronisation…');controls();clearTimeout(timer)
   const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),60000)
   let delay=90000
   try{
    await queue
    let rev=revision
    const data=await driveRead(token,abort.signal,feedback,webState?.account)
-   if(failed||pending||revision!==rev||$('box').open||dragging){feedback('Reprise après modification…');delay=4000;return}
+   if(failed||pending||revision!==rev||Pieces.pause()||dragging){feedback('Reprise après modification…');delay=4000;return}
    if(!data.count)throw Error('Aucune réplique ClipList. Vérifie le compte et la synchro native.')
    if(!Object.keys(data.records).some(k=>k.startsWith('L')&&data.records[k].alive[2]))throw Error('Aucune liste active, sauvegarde conservée.')
    validate(data.records)
@@ -138,7 +138,7 @@ const personalDrive=(()=>{
     if(Object.keys(webState.records).some(id=>!data.records[id]))throw Error('Instantané incomplet. Copie locale conservée.')
     mergeChanges(records)
     await Pieces.flush();rev=revision
-    if(failed||pending||$('box').open||dragging){delay=4000;return}
+    if(failed||pending||Pieces.pause()||dragging){delay=4000;return}
     const {out,modified}=mergeChanges(records)
     if(modified){
      if(!navigator.locks)throw Error('Écriture indisponible sur ce navigateur sans verrou inter-onglets.')
@@ -164,7 +164,7 @@ const personalDrive=(()=>{
    feedback(e.name==='AbortError'||e.name==='TypeError'?'Réseau ou données indisponibles · Copie locale conservée.':e.message)
   }finally{
    clearTimeout(timeout);document.querySelector('main').inert=false;document.querySelector('header').inert=false
-   busy=false;controls();schedule(delay)
+   busy=false;controls();Pieces.status($('feedback').textContent,true);schedule(delay)
   }
  }
  async function forget(){
@@ -208,7 +208,19 @@ const personalDrive=(()=>{
   }
   return new Blob(chunks)
  }
- return {start,plan,transfer}
+ async function erase(a,check){
+  if(!live()||!webState||busy||block||failed||dirty())throw Error('Synchronise et reconnecte Google avant de supprimer.')
+  const signal=AbortSignal.timeout(60000)
+  const data=await driveRead(token,signal,()=>{},webState.account)
+  const url='https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(a.id)
+  const opt={headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'omit',redirect:'error',signal}
+  const r=await fetch(url+'?fields=id,name,size,spaces,sha256Checksum',opt)
+  if(!r.ok)throw Error('Contrôle Drive impossible · '+r.status)
+  check(data.records,await r.json())
+  const deleted=await fetch(url,{...opt,method:'DELETE'})
+  if(!deleted.ok)throw Error('Suppression refusée · '+deleted.status)
+ }
+ return {start,plan,transfer,erase,refresh:login,working:()=>busy}
 })()
 function personalStart(){personalDrive.start()}
 function planSync(){personalDrive.plan()}

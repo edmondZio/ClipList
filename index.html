@@ -13,6 +13,7 @@ h1,h2{margin:0;letter-spacing:-.7px;overflow-wrap:anywhere}h1{font-size:30px}art
 @media(max-width:730px){header{padding:9px 0;gap:6px;margin-bottom:7px}aside{margin-bottom:7px}body:not(.big) article{padding:12px 15px;border-radius:17px}body:not(.big) h1{font-size:23px}#bar{margin:5px 0 8px}article #count{font-size:14px}#count+progress{display:block}main>div>section{margin:10px 0}#syncTime{font-size:12px}#theme{min-width:36px}header strong{font-size:17px}header svg{width:32px;height:32px}#searchBar{margin:6px 0}.entry small{font-size:12px}}
 #agendaBox{display:flex;align-items:center;gap:12px;margin:12px 0 0;color:var(--mut);font-size:14px}#agendaDest{flex:1;min-width:0;padding:7px}.entry .star{font-size:18px}.calendar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0}.calendar label{min-width:0;font-size:14px}.calendar select{font-size:14px;padding:8px}.calendar small,#week{grid-column:1/-1}#week{display:flex;justify-content:space-between}#week label{display:grid;justify-items:center;gap:4px}#week input{margin:0;width:22px;height:22px}.tab18{touch-action:none;user-select:none;cursor:grab}.tab18.moving{opacity:.55}.tab18.drop18{box-shadow:inset 0 0 0 3px #79b745;background:var(--wash)}#permissionState{display:block;color:var(--mut)}
 #drop110,.pieceRow{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;overflow-wrap:anywhere}#drop110{border-style:dashed;text-align:center}#drop110 .row{justify-content:center;margin:10px auto}.pieceRow b,.pieceRow small{display:block;margin-bottom:8px}.pieceRow button,.clipBtn{padding:7px;margin:2px;font-size:14px}.clipBtn{display:inline-flex;align-items:center;gap:3px;min-height:40px}.pieceName{overflow-wrap:anywhere}#preview110 img{max-width:100%;max-height:45vh;object-fit:contain}#linkForm110 input{width:100%;margin-bottom:6px}#msg110{color:inherit} @media(max-width:450px){.entry{gap:3px}.entry button.grow{min-width:0;overflow-wrap:anywhere}.entry .clipBtn{padding:4px}}
+#list110 .shot{display:block;width:100%;margin:8px 0 12px;padding:0;overflow:hidden;border-radius:12px;cursor:zoom-in;background:#123d3614}#list110 canvas{display:block;width:100%;height:auto;max-height:42vh;object-fit:contain}.pieceRow .danger{color:#bc3d29}.dark .pieceRow .danger{color:#ffb4a4}#flow2{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}#state2{flex:1;min-width:120px;overflow-wrap:anywhere}#crop2{width:min(94vw,800px);max-height:94dvh;overflow:auto}#crop2 canvas{display:block;max-width:100%;max-height:48vh;margin:12px auto;touch-action:none;cursor:crosshair;border-radius:5px}#crop2 input{min-width:0;width:100%}#crop2 label{display:block}#crop2 .row{justify-content:center}#crop2 select{max-width:100%}.pieceRow small{overflow-wrap:anywhere}#drop110{padding:9px}#drop110 small{display:block}#msg110:empty{display:none}
 #bar19{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px}#bar19 button{font-size:14px;padding:6px 12px}dialog a{color:inherit}dialog::backdrop{background:#10241eda}
 .choice{display:block;text-decoration:none;padding:14px;border:1px solid var(--line);border-radius:12px;margin:17px 0 6px;font-weight:650}#choices .primary{color:#18342a}#personalBar:not([hidden]){display:flex;gap:6px;align-items:center;flex-wrap:wrap}#feedback{flex:1;min-width:120px;overflow-wrap:anywhere;font-size:14px}#personalBar button{font-size:13px}#bar19{flex-wrap:wrap}#storage19{flex:1;min-width:120px}footer#webfoot{font-size:12px;color:var(--mut);margin:32px 0}
 </style>
@@ -31,7 +32,7 @@ h1,h2{margin:0;letter-spacing:-.7px;overflow-wrap:anywhere}h1{font-size:30px}art
 <label hidden id=agendaBox>Ajouter dans <select id=agendaDest></select></label><section><input class=grow id=quick placeholder="Ajouter une tâche…" maxlength=2000><button onclick="add()" aria-label="Ajouter">＋</button><button onclick="toggleSearch()" aria-label="Rechercher">Chercher</button></section>
 <div id=searchBar hidden><input type=search id=find placeholder="Chercher dans la liste" oninput="draw()" style="width:100%"><label class=row><input type=checkbox id=allLists onchange="draw()">Toutes les listes</label></div>
 <div class="row wrap toolbar"><button id=group onclick="change(()=>current.group=current.group==='yes'?'no':'yes')">Par rayon</button><button id=sort onclick="arrange()">Ordre</button><small id=syncTime></small></div><div id=items></div><section id=actions></section></div></main>
-<footer id="webfoot">ClipList 1.10 · Bêta 01 · <span id="status"></span></footer><dialog id=box></dialog><div role=status id=msg></div>
+<footer id="webfoot">ClipList 1.10 · Bêta 02 · <span id="status"></span></footer><dialog id=box></dialog><div role=status id=msg></div>
 <script>
 const phone=null,win=null,native=false
 function send(op,data=''){let v=JSON.stringify({op,data});if(phone)phone.post(v);else win.postMessage(v)}
@@ -488,7 +489,7 @@ for(let event of ['pointerdown','keydown','scroll'])document.addEventListener(ev
 async function drive(k,b=''){
  let r=await rpc(k,b)
  if(r.code===401)throw Error('Connexion expirée • reconnectez Google')
- if(r.code!==200&&r.code!==201)throw Error(r.code===400?'Configuration OAuth à vérifier':r.code===403?'Accès refusé ou quota atteint':'Google Drive • '+r.code)
+ if(r.code!==200&&r.code!==201&&r.code!==204)throw Error(r.code===400?'Configuration OAuth à vérifier':r.code===403?'Accès refusé ou quota atteint':'Google Drive • '+r.code)
  return JSON.parse(r.body||'{}')
 }
 async function connect(){
@@ -504,8 +505,8 @@ async function connect(){
 }
 async function sync(force=false){
  if(!cloud.enabled||running)return
- if(!force&&(document.hidden||$('box').open)){schedule(5000);return}
- running=true;label('Synchronisation…')
+ if(!force&&(document.hidden||Pieces.pause())){schedule(5000);return}
+ running=true;Pieces.status('Synchronisation…');label('Synchronisation…')
  let next=30000
  try{
 
@@ -514,7 +515,7 @@ async function sync(force=false){
  if(!me?.permissionId||me.permissionId!==cloud.folder)throw Error('Compte différent • synchronisation bloquée')
  await Pieces.flush()
  let listing=await drive('list')
- if(listing.nextPageToken)throw Error('Trop de fichiers Drive')
+ if(listing.incompleteSearch||listing.nextPageToken)throw Error('Trop de fichiers Drive')
  let own='clip-'+cloud.device+'.json',found=false,remote={},etags={}
  for(let f of listing.files){
  if(!/^clip-[a-f0-9]{32}\.json$/.test(f.name))continue
@@ -523,7 +524,7 @@ async function sync(force=false){
  if(f.version&&cloud.seen?.[f.id]===f.version)continue
  combine(remote,await drive('get:'+f.id))
  }
- if(dragging||$('box').open){next=4000;label('Reprise après fermeture de la fenêtre');return}
+ if(dragging||Pieces.pause()){next=4000;label('Reprise après fermeture de la fenêtre');return}
  let merged=structuredClone(cloud.records);combine(merged,{format:2,records:remote})
  if(JSON.stringify(merged)!==JSON.stringify(cloud.records)){applyCloud(merged);track();cloud.dirty=true}
  cloud.seen=etags;persist()
@@ -537,7 +538,7 @@ async function sync(force=false){
  }
  cloud.last=new Date().toLocaleString('fr-BE');persist();label('OK · '+cloud.last)
  if(cloud.dirty)next=2000;else if(Date.now()-touched>300000)next=300000
- }catch(e){next=90000;label(e.message+' · données locales conservées')}finally{running=false;label(statusText);schedule(next)}
+ }catch(e){next=90000;label(e.message+' · données locales conservées')}finally{running=false;label(statusText);Pieces.status(statusText,true);schedule(next)}
 }
 async function disconnect(){
  if(running||!confirm('Déconnecter cet appareil ? Les fichiers Google Drive et les listes locales resteront en place.'))return
@@ -806,15 +807,143 @@ const Pieces=(()=>{
   const n=entries(t).length
   return '<button class="clipBtn" title="Pièces jointes" aria-label="Pièces jointes · '+n+'" onclick="Pieces.open('+j+')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 11 11 21a6 6 0 0 1-8-9L14 2a4 4 0 0 1 6 6L9 18a2 2 0 0 1-3-3l10-10"/></svg>'+(n||'')+'</button>'
  }
- let busy=false,preview='',receiver=null
- function clear(){if(preview)URL.revokeObjectURL(preview);preview=''}
+ let watch=null,photos=Promise.resolve(),observer=null
+ const pause=()=>$('box').open&&(!$('list110')||busy||!!$('crop2'))
+ const status=(v,done=false)=>watch?.(v,done)
+ const working=()=>native?running:personal&&personalDrive.working()
+ function shared(hash){
+  return [...lists,...trash].some(l=>l.tasks.some(t=>entries(t).some(([,x])=>x.hash===hash)))
+ }
+ async function forgetBytes(a){
+  if(!shared(a.hash))await store('delete',a.hash)
+ }
+ async function erase(a,t,k,active){
+  if(!isCloud()||working())throw Error('Attends la fin de la synchronisation.')
+  const check=(records,m)=>{
+   if(!active()||t.files[k]?.id!==a.id)throw Error('Tâche modifiée, réessaie.')
+   if(m.id!==a.id||!/^piece-[a-f0-9]{32}\.bin$/.test(m.name)||!m.spaces?.includes('appDataFolder')||Number(m.size)!==a.size||m.sha256Checksum!==a.hash)throw Error('Identité du fichier non confirmée. Suppression bloquée.')
+   const same=(id,field)=>id==='T'+t.id&&field===k
+   const target=records['T'+t.id]
+   if(!target?.alive?.[2]||!target[k]||JSON.parse(target[k][2])?.id!==a.id)throw Error('Pièce non synchronisée. Actualise avant de réessayer.')
+   for(const [id,row] of Object.entries(records)){
+    if(!row.alive?.[2])continue
+    for(const [field,v] of Object.entries(row))if(key.test(field)&&!same(id,field)&&JSON.parse(v[2])?.id===a.id)throw Error('Ce fichier est encore utilisé par une autre tâche.')
+   }
+   for(const l of [...lists,...trash])for(const x of l.tasks)for(const [field,r] of entries(x))if(r.id===a.id&&(x!==t||field!==k))throw Error('Autre référence locale ou en corbeille. Suppression bloquée.')
+  }
+  if(!native)return personalDrive.erase(a,check)
+  await drive('session')
+  if(!cloud.folder||(await drive('about')).user?.permissionId!==cloud.folder)throw Error('Compte différent')
+  const listing=await drive('list'),records={}
+  if(listing.incompleteSearch||listing.nextPageToken)throw Error('Lecture Drive incomplète.')
+  for(const f of listing.files)if(/^clip-[a-f0-9]{32}\.json$/.test(f.name))combine(records,await drive('get:'+f.id))
+  check(records,await drive('meta2:'+a.id))
+  await drive('erase2:'+a.id)
+ }
+ async function bitmap(a){
+  const blob=await get(a)
+  return createImageBitmap(blob,{imageOrientation:'from-image'})
+ }
+ function thumbnail(row,a,zoom){
+  const b=document.createElement('button')
+  b.className='shot';b.textContent='Photo · chargement…';b.title='Agrandir ou recadrer'
+  b.onclick=zoom;row.querySelector('small').after(b)
+  b.showPhoto=()=>{photos=photos.then(async()=>{
+   if(!b.isConnected||!$('box').open)return
+   const img=await bitmap(a)
+   try{
+    if(!b.isConnected)return
+    const cv=document.createElement('canvas'),s=Math.min(1,720/Math.max(img.width,img.height))
+    cv.width=Math.max(1,Math.round(img.width*s));cv.height=Math.max(1,Math.round(img.height*s))
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);b.replaceChildren(cv)
+    b.setAttribute('aria-label','Agrandir '+a.name)
+   }finally{img.close()}
+  }).catch(()=>{b.textContent='Image indisponible · Réessayer'})}
+  observer.observe(b)
+ }
+ async function editor(a,apply){
+  const img=await bitmap(a)
+  if(!$('box').open){img.close();return}
+  const d=document.createElement('dialog');d.id='crop2'
+  d.innerHTML='<div class="row"><h2 class="grow">Photo</h2><button id="cancel2">Fermer</button></div><canvas id="canvas2"></canvas><small>Trace un cadre au doigt ou à la souris. Utilise le zoom pour lire les détails.</small><label>Zoom <input id="zoom2" type="range" min="1" max="5" step=".1" value="1"></label><div class="row wrap"><button id="rotate2">↻ 90°</button><button id="reset2">Réinitialiser</button><select id="size2" aria-label="Dimension maximale"><option value="2400">2 400 px max.</option><option value="1600">1 600 px max.</option><option value="960">960 px max.</option></select></div><p id="dim2"></p><div class="row wrap"><button class="primary" id="keep2">Ajouter une copie recadrée</button></div>'
+  document.body.append(d);d.showModal()
+  const c=$('canvas2'),g=c.getContext('2d'),z=$('zoom2')
+  let turns=0,region,anchor,box
+  function map(ctx,w,h,r){
+   const W=turns%2?img.height:img.width,H=turns%2?img.width:img.height
+   ctx.save();ctx.scale(w/r.w,h/r.h);ctx.translate(W/2-r.x,H/2-r.y);ctx.rotate(turns*Math.PI/2);ctx.drawImage(img,-img.width/2,-img.height/2);ctx.restore()
+  }
+  function size(){
+   const f=Math.min(1,Number($('size2').value)/Math.max(box.w,box.h))
+   return [Math.max(1,Math.round(box.w*f)),Math.max(1,Math.round(box.h*f))]
+  }
+  function paint(){
+   map(g,c.width,c.height,region)
+   const sx=c.width/region.w,sy=c.height/region.h,x=(box.x-region.x)*sx,y=(box.y-region.y)*sy,w=box.w*sx,h=box.h*sy
+   g.beginPath();g.rect(0,0,c.width,c.height);g.rect(x,y,w,h);g.fillStyle='#061d2199';g.fill('evenodd');g.strokeStyle='#d3fa72';g.lineWidth=4;g.strokeRect(x,y,w,h)
+   $('dim2').textContent='Copie JPEG · '+size().join(' × ')+' px · original conservé'
+  }
+  function reset(){
+   const W=turns%2?img.height:img.width,H=turns%2?img.width:img.height,s=Math.min(1,1400/Math.max(W,H))
+   c.width=Math.max(1,W*s);c.height=Math.max(1,H*s)
+   const w=W/z.value,h=H/z.value
+   const cx=box?box.x+box.w/2:W/2,cy=box?box.y+box.h/2:H/2
+   region={x:Math.max(0,Math.min(W-w,cx-w/2)),y:Math.max(0,Math.min(H-h,cy-h/2)),w,h}
+   box={...region};paint()
+  }
+  function point(e){
+   const r=c.getBoundingClientRect(),unit=n=>Math.min(1,Math.max(0,n))
+   return [region.x+region.w*unit((e.clientX-r.left)/r.width),region.y+region.h*unit((e.clientY-r.top)/r.height)]
+  }
+  c.onpointerdown=e=>{anchor=point(e);c.setPointerCapture(e.pointerId)}
+  c.onpointermove=e=>{if(!anchor)return
+   const [x,y]=point(e),[u,v]=anchor,w=Math.abs(x-u),h=Math.abs(y-v)
+   if(w>5&&h>5){box={x:Math.min(x,u),y:Math.min(y,v),w,h};paint()}
+  }
+  c.onpointerup=c.onpointercancel=()=>{anchor=null}
+  z.oninput=reset;$('size2').onchange=paint
+  $('rotate2').onclick=()=>{turns++;box=null;reset()}
+  $('reset2').onclick=()=>{z.value=1;turns=0;box=null;reset()}
+  $('cancel2').onclick=()=>d.close()
+  $('keep2').onclick=async e=>{
+   e.target.disabled=true
+   try{
+    const out=document.createElement('canvas');[out.width,out.height]=size()
+    const ctx=out.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,out.width,out.height);map(ctx,out.width,out.height,box)
+    const file=await new Promise(ok=>out.toBlob(ok,'image/jpeg',.88))
+    if(!file||file.size>limit)throw Error('Choisis une taille inférieure.')
+    if(!d.open)return
+    d.close();await apply(new File([file],a.name.replace(/\.[^.]*$/,'').slice(0,210)+'-recadree.jpg',{type:'image/jpeg'}))
+   }catch(err){if(d.open){$('dim2').textContent=err.message;e.target.disabled=false}}
+  }
+  d.onclose=()=>{img.close();d.remove()}
+  reset()
+ }
+
+ let busy=false,receiver=null
+ function clear(){observer?.disconnect();observer=null}
  function open(j){
-  const t=shown[j].t
+  let t=shown[j].t
   clear()
-  modal(head('Pièces jointes')+'<p class="pieceName">'+esc(t.text)+'</p><div id="drop110" tabindex="0"><b>Ajouter à la tâche</b><div class="row wrap"><button class="primary" id="browse110">＋ Fichier ou photo</button><button id="link110">Lien</button></div><small>4 Mio par fichier · Dépose ici ou colle une capture avec Ctrl+V.</small></div><input hidden type="file" id="pick110" multiple><div id="linkForm110" hidden><input id="url110" type="url" placeholder="https://…" aria-label="Adresse"><input id="title110" placeholder="Titre facultatif"><button id="addLink110">Ajouter le lien</button></div><p role="status" id="msg110"></p><div id="list110"></div><div id="preview110"></div><small>La sauvegarde JSON contient les références uniquement. Retirer une pièce conserve le fichier pour les autres appareils.</small>')
+  modal(head('Pièces jointes')+'<p class="pieceName">'+esc(t.text)+'</p><div id="drop110" tabindex="0"><b>Ajouter à la tâche</b><div class="row wrap"><button class="primary" id="browse110">＋ Fichier ou photo</button><button id="link110">Lien</button></div><small>4 Mio par fichier · '+(phone?'Photos et documents':'Dépose ici ou colle une capture avec Ctrl+V.')+'</small></div><input hidden type="file" id="pick110" multiple><div id="linkForm110" hidden><input id="url110" type="url" placeholder="https://…" aria-label="Adresse"><input id="title110" placeholder="Titre facultatif"><button id="addLink110">Ajouter le lien</button></div><div id="flow2"><small id="state2" role="status"></small><button id="now2">Synchroniser</button></div><p role="status" id="msg110"></p><div id="list110"></div><div id="preview110"></div><small>La sauvegarde JSON contient les références uniquement. « Retirer » conserve le fichier. La suppression Drive est définitive.</small>')
   const msg=$('msg110'),drop=$('drop110'),box=$('box')
   const active=()=>msg.isConnected&&box.open&&lists.some(l=>l.tasks.includes(t))
   const report=v=>msg.textContent=v
+  const flow=$('state2'),now=$('now2')
+  $('flow2').hidden=!isCloud()
+  now.onclick=()=>{if(!busy){if(native)sync(true);else personalDrive.refresh()}}
+  watch=(v,done)=>{
+   if(!msg.isConnected||!box.open)return
+   flow.textContent=v;now.disabled=!done
+   if(!done)return
+   const next=lists.flatMap(l=>l.tasks).find(x=>x.id===t.id)
+   if(!next){closeBox();return}
+   const updated=JSON.stringify(entries(next))!==$('list110').signature
+   t=next
+   if(updated)render()
+  }
+  flow.textContent=isCloud()?(native?statusText:$('feedback').textContent):''
+  now.disabled=working()
   function saveFile(k,a){if(!active())throw Error('Tâche fermée');change(()=>{t.files??={};t.files[k]=a});render()}
   async function act(fn){
    if(busy)return
@@ -831,7 +960,7 @@ const Pieces=(()=>{
     await store('put',a.hash,f)
     saveFile('att_'+rand(),a);count++
    }
-   report(count?count+' ajout(s)'+(isCloud()?' · Ferme pour synchroniser.':' · Sur cet appareil.'):'Déjà présent')
+   report(count?count+' ajout(s) sur cet appareil':'Déjà présent');if(isCloud())flow.textContent='Envoi programmé…'
   })}
   if(phone){
    const b=document.createElement('button');b.textContent='Prendre une photo'
@@ -844,7 +973,7 @@ const Pieces=(()=>{
   drop.ondragover=e=>e.preventDefault()
   drop.ondrop=e=>{e.preventDefault();e.stopPropagation();add([...e.dataTransfer.files])}
   box.onpaste=e=>{if(e.clipboardData.files.length){e.preventDefault();add([...e.clipboardData.files])}}
-  box.addEventListener('close',()=>{box.onpaste=null;receiver=null;clear()},{once:true})
+  box.addEventListener('close',()=>{box.onpaste=null;receiver=null;watch=null;clear();$('crop2')?.close()},{once:true})
   $('link110').onclick=()=>{$('linkForm110').hidden=false;$('url110').focus()}
   $('addLink110').onclick=()=>act(()=>{
    const url=$('url110').value.trim(),name=$('title110').value.trim()||url.slice(0,240)
@@ -852,11 +981,13 @@ const Pieces=(()=>{
   })
   function render(){
    clear();$('preview110').replaceChildren()
-   const list=$('list110');list.replaceChildren()
+   const list=$('list110');list.replaceChildren();list.signature=JSON.stringify(entries(t))
+   observer=new IntersectionObserver(items=>{for(const r of items)if(r.isIntersecting&&r.target.isConnected){observer?.unobserve(r.target);r.target.showPhoto()}},{root:box,rootMargin:'60px'})
    for(const [k,raw] of entries(t)){
     const row=document.createElement('section');row.className='pieceRow';list.append(row)
-    function action(text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=()=>act(fn);row.append(b)}
-    action('Retirer',()=>{if(confirm('Retirer cette pièce de la tâche ?'))saveFile(k,null);report('')})
+    function action(text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=()=>act(fn);row.append(b);return b}
+    action('Retirer',()=>{if(working())throw Error('Transfert en cours. Réessaie après la synchronisation.')
+     if(confirm('Retirer de la tâche uniquement ? Le fichier sera conservé.')){saveFile(k,null);report('Pièce détachée')}else report('')})
     let a;try{a=valid(raw)}catch{row.prepend('Référence invalide');continue}
     const title=document.createElement('b');title.textContent=a.name;row.prepend(title)
     const info=document.createElement('small');title.after(info)
@@ -866,11 +997,11 @@ const Pieces=(()=>{
      continue
     }
     const ext=a.name.split('.').pop().toLowerCase()
-    if(['png','jpg','jpeg','webp','gif'].includes(ext))action('Aperçu',async()=>{
-     const blob=await get(a);if(!active())return
-     clear();const img=new Image();img.alt=a.name;img.src=preview=URL.createObjectURL(blob.slice(0,blob.size,'image/'+(ext==='jpg'?'jpeg':ext)))
-     $('preview110').replaceChildren(img);report('');img.scrollIntoView({block:'nearest'})
-    })
+    if(['png','jpg','jpeg','webp','gif','bmp','avif'].includes(ext)){
+     const zoom=async()=>{await editor(a,file=>add([file]));report('')}
+     thumbnail(row,a,()=>act(zoom))
+     action('Zoom et recadrage',zoom)
+    }
     action('Enregistrer',async()=>{
      const blob=await get(a);if(!active())return
      const name=a.name.replace(/[\\/:*?"<>|\x00-\x1f\u202a-\u202e]/g,'_')
@@ -878,12 +1009,27 @@ const Pieces=(()=>{
      else{const x=document.createElement('a');x.download=name;x.href=URL.createObjectURL(blob.slice(0,blob.size,'application/octet-stream'));x.click();setTimeout(()=>URL.revokeObjectURL(x.href),30000)}
      report('')
     })
+    if(a.id&&isCloud())action('Supprimer de Drive',async()=>{
+     if(working())throw Error('Synchronisation en cours. Réessaie ensuite.')
+     if(!confirm('Supprimer définitivement « '+a.name+' » de Google Drive et de cette tâche ? Sans corbeille. Les copies téléchargées ailleurs peuvent rester.')){report('');return}
+     report('Vérification des autres tâches…')
+     await erase(a,t,k,active)
+     if(!active()||t.files[k]?.id!==a.id)throw Error('Fichier supprimé de Drive. Retire aussi la référence de la tâche.')
+     saveFile(k,null);undoState=null
+     await forgetBytes(a)
+     report('Fichier supprimé de Drive. Synchronisation du retrait en cours.')
+    }).className='danger'
+    if(!a.id)action('Supprimer ici',async()=>{
+     if(working())throw Error('Transfert en cours. Réessaie ensuite.')
+     if(!confirm('Effacer cette pièce locale et la retirer de la tâche ? Une copie utilisée ailleurs sur cet appareil sera préservée.')){report('');return}
+     saveFile(k,null);undoState=null;await forgetBytes(a);report('Pièce retirée et copie inutilisée effacée')
+    }).className='danger'
     if(a.id)action('Garder hors ligne',async()=>{await store('put',a.hash,await get(a));report('Copie disponible hors ligne')})
    }
   }
   render()
  }
- return {receive:f=>receiver?.(f),fields,read,button,open,flush,clearCache:()=>store('clear')}
+ return {pause,status,receive:f=>receiver?.(f),fields,read,button,open,flush,clearCache:()=>store('clear')}
 })()
 
 // FILES END
