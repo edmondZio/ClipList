@@ -1,4 +1,4 @@
-async function driveRead(token,signal,status,expected){
+async function driveRead(token,signal,status,expected,inventory=null){
  let remaining=32*1024*1024
  async function get(path,params){
   const u=new URL('https://www.googleapis.com/drive/v3/'+path)
@@ -25,8 +25,9 @@ async function driveRead(token,signal,status,expected){
  do{
   if(pages.has(page)||pages.size>=50)throw Error('Pagination interrompue. Aucun résultat partiel affiché.')
   pages.add(page)
-  const list=await get('files',{spaces:'appDataFolder',q:'trashed = false',pageSize:'1000',fields:'nextPageToken,incompleteSearch,files(id,name)',...(page?{pageToken:page}:{})})
+  const list=await get('files',{spaces:'appDataFolder',q:'trashed = false',pageSize:'1000',fields:inventory?'nextPageToken,incompleteSearch,files(id,name,size,createdTime,spaces,sha256Checksum)':'nextPageToken,incompleteSearch,files(id,name)',...(page?{pageToken:page}:{})})
   if(list.incompleteSearch||!Array.isArray(list.files))throw Error('Liste Drive incomplète.')
+  if(inventory)inventory.push(...list.files)
   for(const f of list.files)if(/^clip-[a-f0-9]{32}\.json$/.test(f.name)){
    if(!/^[a-zA-Z0-9_-]+$/.test(f.id))throw Error('Identifiant Drive invalide.')
    files.set(f.id,f.name)

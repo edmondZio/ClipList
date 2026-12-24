@@ -14,6 +14,7 @@ h1,h2{margin:0;letter-spacing:-.7px;overflow-wrap:anywhere}h1{font-size:30px}art
 #agendaBox{display:flex;align-items:center;gap:12px;margin:12px 0 0;color:var(--mut);font-size:14px}#agendaDest{flex:1;min-width:0;padding:7px}.entry .star{font-size:18px}.calendar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0}.calendar label{min-width:0;font-size:14px}.calendar select{font-size:14px;padding:8px}.calendar small,#week{grid-column:1/-1}#week{display:flex;justify-content:space-between}#week label{display:grid;justify-items:center;gap:4px}#week input{margin:0;width:22px;height:22px}.tab18{touch-action:none;user-select:none;cursor:grab}.tab18.moving{opacity:.55}.tab18.drop18{box-shadow:inset 0 0 0 3px #79b745;background:var(--wash)}#permissionState{display:block;color:var(--mut)}
 #drop110,.pieceRow{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;overflow-wrap:anywhere}#drop110{border-style:dashed;text-align:center}#drop110 .row{justify-content:center;margin:10px auto}.pieceRow b,.pieceRow small{display:block;margin-bottom:8px}.pieceRow button,.clipBtn{padding:7px;margin:2px;font-size:14px}.clipBtn{display:inline-flex;align-items:center;gap:3px;min-height:40px}.pieceName{overflow-wrap:anywhere}#preview110 img{max-width:100%;max-height:45vh;object-fit:contain}#linkForm110 input{width:100%;margin-bottom:6px}#msg110{color:inherit} @media(max-width:450px){.entry{gap:3px}.entry button.grow{min-width:0;overflow-wrap:anywhere}.entry .clipBtn{padding:4px}}
 #list110 .shot{display:block;width:100%;margin:8px 0 12px;padding:0;overflow:hidden;border-radius:12px;cursor:zoom-in;background:#123d3614}#list110 canvas{display:block;width:100%;height:auto;max-height:42vh;object-fit:contain}.pieceRow .danger{color:#bc3d29}.dark .pieceRow .danger{color:#ffb4a4}#flow2{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}#state2{flex:1;min-width:120px;overflow-wrap:anywhere}#crop2{width:min(94vw,800px);max-height:94dvh;overflow:auto}#crop2 canvas{display:block;max-width:100%;max-height:48vh;margin:12px auto;touch-action:none;cursor:crosshair;border-radius:5px}#crop2 input{min-width:0;width:100%}#crop2 label{display:block}#crop2 .row{justify-content:center}#crop2 select{max-width:100%}.pieceRow small{overflow-wrap:anywhere}#drop110{padding:9px}#drop110 small{display:block}#msg110:empty{display:none}
+#crop2 [aria-pressed=true],#taskPieces{background:#d7f976;color:#122d26}#taskPieces{width:100%;margin:10px 0}#clean3 label{display:flex;align-items:center;gap:12px;overflow-wrap:anywhere;padding:10px 2px;border-bottom:1px solid var(--line)}#delete3 button,#clean3 button{margin:4px}#delete3 .red,#clean3 .red{background:#a82d22;color:white}#clean3 small{display:block}
 #bar19{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px}#bar19 button{font-size:14px;padding:6px 12px}dialog a{color:inherit}dialog::backdrop{background:#10241eda}
 .choice{display:block;text-decoration:none;padding:14px;border:1px solid var(--line);border-radius:12px;margin:17px 0 6px;font-weight:650}#choices .primary{color:#18342a}#personalBar:not([hidden]){display:flex;gap:6px;align-items:center;flex-wrap:wrap}#feedback{flex:1;min-width:120px;overflow-wrap:anywhere;font-size:14px}#personalBar button{font-size:13px}#bar19{flex-wrap:wrap}#storage19{flex:1;min-width:120px}footer#webfoot{font-size:12px;color:var(--mut);margin:32px 0}
 </style>
@@ -32,7 +33,7 @@ h1,h2{margin:0;letter-spacing:-.7px;overflow-wrap:anywhere}h1{font-size:30px}art
 <label hidden id=agendaBox>Ajouter dans <select id=agendaDest></select></label><section><input class=grow id=quick placeholder="Ajouter une tâche…" maxlength=2000><button onclick="add()" aria-label="Ajouter">＋</button><button onclick="toggleSearch()" aria-label="Rechercher">Chercher</button></section>
 <div id=searchBar hidden><input type=search id=find placeholder="Chercher dans la liste" oninput="draw()" style="width:100%"><label class=row><input type=checkbox id=allLists onchange="draw()">Toutes les listes</label></div>
 <div class="row wrap toolbar"><button id=group onclick="change(()=>current.group=current.group==='yes'?'no':'yes')">Par rayon</button><button id=sort onclick="arrange()">Ordre</button><small id=syncTime></small></div><div id=items></div><section id=actions></section></div></main>
-<footer id="webfoot">ClipList 1.10 · Bêta 02 · <span id="status"></span></footer><dialog id=box></dialog><div role=status id=msg></div>
+<footer id="webfoot">ClipList 1.10.2 · <span id="status"></span></footer><dialog id=box></dialog><div role=status id=msg></div>
 <script>
 const phone=null,win=null,native=false
 function send(op,data=''){let v=JSON.stringify({op,data});if(phone)phone.post(v);else win.postMessage(v)}
@@ -47,7 +48,7 @@ if(op==='init'){try{let initial=data?JSON.parse(data):null;if(initial)load(initi
 if(op==='note')note(data)
 if(op==='paste'&&data){if(!$('box').open||!$('source'))paste();$('source').value=data;reparse()}
 if(op==='restore')restore({text:async()=>data})
-if(op==='back'){if($('box').open)closeBox();else if(document.body.classList.contains('big'))$('mode').click();else send('hide')}
+if(op==='back'){const top=document.querySelector('#delete3,#clean3,#crop2');if(top){if(!top.inert)top.close();return}if($('box').open)closeBox();else if(document.body.classList.contains('big'))$('mode').click();else send('hide')}
 }
 
 const $=id=>document.getElementById(id),uid=()=>crypto.randomUUID?.()||Date.now()+'-'+Math.random(),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),fresh=name=>({name,id:uid(),tasks:[]}),key=s=>s.trim().toLowerCase().normalize(),task=text=>({text,due:detect(text),id:uid(),done:false,updated:Date.now()})
@@ -212,8 +213,8 @@ function toast(s){note(s);$('msg').insertAdjacentHTML('beforeend',' <button styl
 function clearDone(){
  let a=current.tasks.filter(t=>t.done)
  if(!a.length)return
- change(()=>{trash.push({...fresh(current.name),origin:current.id,tasks:a});current.tasks=current.tasks.filter(t=>!t.done)})
- toast(a.length+' retirée(s)')
+ Pieces.remove(a,()=>{change(()=>{trash.push({...fresh(current.name),origin:current.id,tasks:a});current.tasks=current.tasks.filter(t=>!t.done)})
+ toast(a.length+' retirée(s)')})
 }
 function complete(j){
  let {t}=shown[j]
@@ -222,7 +223,7 @@ function complete(j){
  if(phone)send('pulse')
  if(!t.rule&&(agenda||document.body.classList.contains('big')))toast(t.done?'Coché':'Réactivé')
 }
-function dropRow(j){let {l,t}=shown[j];change(()=>{trash.push({...fresh(l.name),origin:l.id,tasks:l.tasks.splice(l.tasks.indexOf(t),1)})});toast('Tâche retirée')}
+function dropRow(j){let {l,t}=shown[j];Pieces.remove([t],()=>{change(()=>{trash.push({...fresh(l.name),origin:l.id,tasks:l.tasks.splice(l.tasks.indexOf(t),1)})});toast('Tâche retirée')})}
 function editRow(j){let {l,t}=shown[j];edit(l.tasks.indexOf(t),l)}
 let themeSent,renderDate=''
 function updateTheme(){
@@ -333,12 +334,14 @@ function edit(i,l=current){
  modal(head('Modifier la tâche')+'<textarea id=txt rows=2>'+esc(t.text)+'</textarea><b>Échéance</b><div class="row wrap"><input type=date aria-label="Date" id=date class=grow value="'+esc(d)+'"><input type=time aria-label="Heure" id=hour value="'+esc(h||'')+'"></div><section id=dates></section><label>Rayon<select id=sector><option value="">Automatique</option>'+sections.map(([x])=>'<option '+(x===t.aisle?'selected':'')+'>'+x+'</option>').join('')+'</select></label><label class=row><input type=checkbox id=learn checked>Mémoriser ce rayon pour cet article</label><section><button id=up>↑ Monter</button><button id=down>↓ Descendre</button><button id=del>Supprimer</button></section><footer><button class="primary grow" id=ok>Enregistrer</button></footer>')
  $('txt').insertAdjacentHTML('afterend','<section id=destination><label class=grow>Liste<select id=moveTo>'+listOptions(l)+'</select></label><label class=row><input type=checkbox id=priority '+(t.priority==='yes'?'checked':'')+'>★ Prioritaire</label></section>')
  let commitSteps=editor(t,l),readDates=editDates(t)
+ $('destination').insertAdjacentHTML('afterend','<button id="taskPieces">📎 Pièces jointes · '+Pieces.entries(t).length+'</button>')
+ $('taskPieces').onclick=()=>Pieces.open(-1,t)
  targets(l)
  for(let [name,n] of [['Aujourd’hui',0],['Demain',1],['Week-end',(6-new Date().getDay()+7)%7],['Sans date',-1]]){
  let b=document.createElement('button');b.textContent=agenda&&n===1?'Reporter à demain':name;b.title=b.textContent;b.onclick=()=>{$('date').value=n<0?'':day(n);if(n<0){$('hour').value='';$('lead').value=$('rule').value='';$('rule').onchange()}};$('dates').append(b)}
  $('hour').onchange=()=>{if(!$('date').value)$('date').value=day()}
  for(let [id,n] of [['up',-1],['down',1]]){let j=i+n;while(a[j]&&a[j].done!==t.done)j+=n;$(id).disabled=!a[j]||agenda||!!$('find').value||(shopping(l)&&l.group==='yes');$(id).onclick=()=>{move(i,j);closeBox()}}
- $('del').onclick=()=>{change(()=>trash.push({...fresh(l.name),tasks:a.splice(i,1),origin:l.id}));closeBox();toast('Tâche retirée')}
+ $('del').onclick=()=>{Pieces.remove([t],()=>{change(()=>trash.push({...fresh(l.name),tasks:a.splice(i,1),origin:l.id}));closeBox();toast('Tâche retirée')})}
  $('ok').onclick=()=>{if(!$('txt').value.trim())return
  let dates18=readDates();if(!dates18)return
  let dest=lists[+$('moveTo').value]
@@ -377,7 +380,7 @@ function resetDone(){change(()=>current.tasks.forEach(t=>{if(t.done){finish(t,fa
 function move(i,j){let a=current.tasks;if(a[i]&&a[j]&&a[i].done===a[j].done&&i!==j)change(()=>a.splice(j,0,a.splice(i,1)[0]));drag=null}
 function manage(){modal(head('Gérer la liste')+'<section><button onclick="reorder()">Ordre des listes</button><button id=rename>Renommer</button><button onclick="styleList()">Couleur et symbole</button><button onclick="create(true)">Type de liste</button>'+(shopping(current)?'<button onclick="arrange()">Ordre des rayons</button>':'')+'<button id=remove>Supprimer la liste</button></section>')}
 $('box').addEventListener('click',e=>{let id=e.target.id;if(id==='rename'){let n=prompt('Nom',current.name)?.trim();if(n)change(()=>{current.kind=shopping(current)?'shop':'todo';current.name=n});closeBox()}
-if(id==='remove'&&confirm('Placer cette liste dans la corbeille ?')){change(()=>{trash.push(current);lists=lists.filter(l=>l!==current);if(!lists.length)lists.push(fresh('Courses'));selectList(0)});closeBox()}})
+if(id==='remove'&&confirm('Placer cette liste dans la corbeille ?')){Pieces.remove(current.tasks,()=>{change(()=>{trash.push(current);lists=lists.filter(l=>l!==current);if(!lists.length)lists.push(fresh('Courses'));selectList(0)});closeBox()})}})
 function parse(s,sep='auto'){
 let hold=[]
 s=s.replace(/\r/g,'').replace(/^\[?\d{1,2}[:h]\d\d(?:,? \d{1,2}\/\d{1,2}\/\d{2,4})?\]?\s*(?:- )?[^:\n]{1,40}:\s*/gm,'').replace(/https?:\/\/[^\s]+|(?<=\d)[/,](?=\d)/gi,v=>'\uE000'+(hold.push(v)-1)+'\uE001')
@@ -406,9 +409,11 @@ $('stats').textContent=[(draft.filter(x=>!x.why).length)+' nouveaux',counts[0]+'
 let n=draft.filter(x=>x.on&&x.text.trim()).length;$('commit').disabled=!n;$('commit').textContent='Ajouter ou réactiver · '+n}
 async function share(){let text=current.name+'\n'+current.tasks.filter(t=>!t.done).map(t=>'☐ '+t.text).join('\n')
 if(native)return send('share',text);try{if(navigator.share)return await navigator.share({text});await navigator.clipboard.writeText(text);note('Liste copiée')}catch(e){if(e.name!=='AbortError')modal(head('Copier la liste')+'<textarea rows=8 readonly>'+esc(text)+'</textarea>')}}
-function settings(){settingsBase();options14();deviceOptions()}
+function settings(){settingsBase();options14();deviceOptions()
+ if(native||!temporary)$('box').querySelector('h2').parentNode.insertAdjacentHTML('afterend','<button id="cleanup" onclick="Pieces.clean()">Nettoyer les fichiers orphelins</button>')
+}
 function settingsBase(){modal(head('Options')+'<p>ClipList 1.10 · '+(temporary?'Session temporaire en mémoire.':'Sauvegarde dans ce navigateur.')+' Aucun rappel système sur le Web. Exportez une copie avant de changer de navigateur ou d’effacer ses données.</p><section><button onclick="backup()">Exporter en JSON</button><button onclick="openBackup()">Restaurer un fichier</button><input id=file type=file hidden accept=".json" onchange="restore(this.files[0])"></section><h3>Corbeille</h3>'+(trash.map((l,i)=>'<div class=task><span class=grow>'+esc(l.name)+' · '+l.tasks.length+'<br><small>'+esc(l.tasks[0]?.text||'')+'</small></span><button onclick="recover('+i+')">Restaurer</button></div>').join('')||'<p>La corbeille est vide.</p>')+(trash.length?'<button onclick="purge()">Vider la corbeille</button>':''))}
-function purge(){if(confirm('Vider la corbeille locale ? Des copies peuvent rester dans Google Drive.')){trash=[];undoState=null;save();draw();settings()}}
+function purge(){if(confirm('Vider la corbeille locale ? Les fichiers non utilisés pourront ensuite être examinés dans le nettoyage.')){trash=[];undoState=null;save();draw();settings()}}
 function recover(i){change(()=>{let l=trash.splice(i,1)[0],parent=lists.find(x=>x.id===l.origin);if(parent)parent.tasks.push(...l.tasks);else{delete l.origin;lists.push(l)}current=parent||l});settings()}
 function backup(){if(native)return send("export",JSON.stringify(state()));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state(),null,2)],{type:'application/json'}));a.download='ClipList-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 function restore(f){return restore19(f)}
@@ -808,7 +813,7 @@ const Pieces=(()=>{
   return '<button class="clipBtn" title="Pièces jointes" aria-label="Pièces jointes · '+n+'" onclick="Pieces.open('+j+')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 11 11 21a6 6 0 0 1-8-9L14 2a4 4 0 0 1 6 6L9 18a2 2 0 0 1-3-3l10-10"/></svg>'+(n||'')+'</button>'
  }
  let watch=null,photos=Promise.resolve(),observer=null
- const pause=()=>$('box').open&&(!$('list110')||busy||!!$('crop2'))
+ const pause=()=>!!$('delete3')||!!$('clean3')||inside||$('box').open&&(!$('list110')||busy||!!$('crop2'))
  const status=(v,done=false)=>watch?.(v,done)
  const working=()=>native?running:personal&&personalDrive.working()
  function shared(hash){
@@ -865,7 +870,7 @@ const Pieces=(()=>{
   const img=await bitmap(a)
   if(!$('box').open){img.close();return}
   const d=document.createElement('dialog');d.id='crop2'
-  d.innerHTML='<div class="row"><h2 class="grow">Photo</h2><button id="cancel2">Fermer</button></div><canvas id="canvas2"></canvas><small>Trace un cadre au doigt ou à la souris. Utilise le zoom pour lire les détails.</small><label>Zoom <input id="zoom2" type="range" min="1" max="5" step=".1" value="1"></label><div class="row wrap"><button id="rotate2">↻ 90°</button><button id="reset2">Réinitialiser</button><select id="size2" aria-label="Dimension maximale"><option value="2400">2 400 px max.</option><option value="1600">1 600 px max.</option><option value="960">960 px max.</option></select></div><p id="dim2"></p><div class="row wrap"><button class="primary" id="keep2">Ajouter une copie recadrée</button></div>'
+  d.innerHTML='<div class="row"><h2 class="grow">Photo</h2><button id="cancel2">Fermer</button></div><div class="row"><button id="select3">Recadrer</button><button id="pan3">Déplacer</button></div><canvas id="canvas2"></canvas><small>Pince avec deux doigts ou touche le point à agrandir avant de zoomer.</small><label>Zoom <input id="zoom2" type="range" min="1" max="5" step=".1" value="1"></label><div class="row wrap"><button id="rotate2">↻ 90°</button><button id="reset2">Réinitialiser</button><select id="size2" aria-label="Dimension maximale"><option value="2400">2 400 px max.</option><option value="1600">1 600 px max.</option><option value="960">960 px max.</option></select></div><p id="dim2"></p><div class="row wrap"><button class="primary" id="keep2">Ajouter une copie recadrée</button></div>'
   document.body.append(d);d.showModal()
   const c=$('canvas2'),g=c.getContext('2d'),z=$('zoom2')
   let turns=0,region,anchor,box
@@ -891,19 +896,66 @@ const Pieces=(()=>{
    region={x:Math.max(0,Math.min(W-w,cx-w/2)),y:Math.max(0,Math.min(H-h,cy-h/2)),w,h}
    box={...region};paint()
   }
+  const pointers=new Map()
+  let pan=false,pinch=null,origin=null,focus=null,moved=false,waitLift=false
+  const clamp=(n,m)=>Math.max(0,Math.min(m,n))
+  const centered=()=>[.5,.5]
   function point(e){
-   const r=c.getBoundingClientRect(),unit=n=>Math.min(1,Math.max(0,n))
-   return [region.x+region.w*unit((e.clientX-r.left)/r.width),region.y+region.h*unit((e.clientY-r.top)/r.height)]
+   const r=c.getBoundingClientRect()
+   return [clamp((e.clientX-r.left)/r.width,1),clamp((e.clientY-r.top)/r.height,1)]
   }
-  c.onpointerdown=e=>{anchor=point(e);c.setPointerCapture(e.pointerId)}
-  c.onpointermove=e=>{if(!anchor)return
-   const [x,y]=point(e),[u,v]=anchor,w=Math.abs(x-u),h=Math.abs(y-v)
-   if(w>5&&h>5){box={x:Math.min(x,u),y:Math.min(y,v),w,h};paint()}
+  function place(source,p,q,scale){
+   const W=turns%2?img.height:img.width,H=turns%2?img.width:img.height
+   const value=Math.min(5,Math.max(1,scale)),w=W/value,h=H/value
+   z.value=value
+   region={x:clamp(source.x+p[0]*source.w-q[0]*w,W-w),y:clamp(source.y+p[1]*source.h-q[1]*h,H-h),w,h}
+   box={...region};focus=null;paint()
   }
-  c.onpointerup=c.onpointercancel=()=>{anchor=null}
-  z.oninput=reset;$('size2').onchange=paint
-  $('rotate2').onclick=()=>{turns++;box=null;reset()}
-  $('reset2').onclick=()=>{z.value=1;turns=0;box=null;reset()}
+  function pair(){
+   const [a,b]=pointers.values()
+   return {mid:[(a[0]+b[0])/2,(a[1]+b[1])/2],dist:Math.max(1,Math.hypot((a[0]-b[0])*c.clientWidth,(a[1]-b[1])*c.clientHeight))}
+  }
+  function mode(move){
+   pan=move;c.style.cursor=pan?'grab':'crosshair'
+   $('pan3').setAttribute('aria-pressed',String(move));$('select3').setAttribute('aria-pressed',String(!move))
+  }
+  $('pan3').onclick=()=>mode(true);$('select3').onclick=()=>mode(false);mode(false)
+  c.onpointerdown=e=>{
+   if(pointers.size>=2)return
+   const p=point(e);pointers.set(e.pointerId,p);c.setPointerCapture(e.pointerId)
+   if(pointers.size===2){pinch={...pair(),region,scale:+z.value};waitLift=true;return}
+   anchor=p;origin=region;moved=false
+  }
+  c.onpointermove=e=>{
+   if(!pointers.has(e.pointerId))return
+   const p=point(e);pointers.set(e.pointerId,p)
+   if(pointers.size===2&&pinch){const r=pair();place(pinch.region,pinch.mid,r.mid,pinch.scale*r.dist/pinch.dist);return}
+   if(waitLift||!anchor)return
+   if(!moved&&Math.hypot((p[0]-anchor[0])*c.clientWidth,(p[1]-anchor[1])*c.clientHeight)<4)return
+   moved=true
+   if(pan){place(origin,anchor,p,+z.value);return}
+   const w=Math.abs(p[0]-anchor[0])*region.w,h=Math.abs(p[1]-anchor[1])*region.h
+   if(w>2&&h>2){box={x:region.x+Math.min(p[0],anchor[0])*region.w,y:region.y+Math.min(p[1],anchor[1])*region.h,w,h};focus=null;paint()}
+  }
+  c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{
+   if(!pointers.delete(e.pointerId))return
+   if(!waitLift&&!moved&&e.type==='pointerup'){
+    focus=point(e)
+    if(+z.value>1)place(region,focus,centered(),+z.value)
+    else{paint();g.beginPath();g.arc(focus[0]*c.width,focus[1]*c.height,Math.max(3,c.width/55),0,Math.PI*2);g.strokeStyle='#d3fa72';g.stroke()}
+   }
+   if(!pointers.size){anchor=null;pinch=null;waitLift=false}
+  }
+  c.onwheel=e=>{e.preventDefault();const p=point(e);place(region,p,p,+z.value*Math.exp(-e.deltaY*.002))}
+  let slider=null
+  z.oninput=()=>{
+   slider??={base:region,p:focus||[(box.x+box.w/2-region.x)/region.w,(box.y+box.h/2-region.y)/region.h]}
+   place(slider.base,slider.p,centered(),+z.value)
+  }
+  z.onchange=()=>{slider=null}
+  $('size2').onchange=paint
+  $('rotate2').onclick=()=>{turns++;box=null;focus=null;reset()}
+  $('reset2').onclick=()=>{z.value=1;turns=0;box=null;focus=null;reset()}
   $('cancel2').onclick=()=>d.close()
   $('keep2').onclick=async e=>{
    e.target.disabled=true
@@ -920,13 +972,28 @@ const Pieces=(()=>{
   reset()
  }
 
- let busy=false,receiver=null
+ let busy=false,receiver=null,inside=false
  function clear(){observer?.disconnect();observer=null}
- function open(j){
-  let t=shown[j].t
+ function open(j,fromTask){
+  let t=fromTask||shown[j].t
+  const parent=$('box'),draft=fromTask?[...parent.childNodes]:null,scroll=parent.scrollTop
+  if(draft){inside=true;parent.replaceChildren()}
   clear()
   modal(head('Pièces jointes')+'<p class="pieceName">'+esc(t.text)+'</p><div id="drop110" tabindex="0"><b>Ajouter à la tâche</b><div class="row wrap"><button class="primary" id="browse110">＋ Fichier ou photo</button><button id="link110">Lien</button></div><small>4 Mio par fichier · '+(phone?'Photos et documents':'Dépose ici ou colle une capture avec Ctrl+V.')+'</small></div><input hidden type="file" id="pick110" multiple><div id="linkForm110" hidden><input id="url110" type="url" placeholder="https://…" aria-label="Adresse"><input id="title110" placeholder="Titre facultatif"><button id="addLink110">Ajouter le lien</button></div><div id="flow2"><small id="state2" role="status"></small><button id="now2">Synchroniser</button></div><p role="status" id="msg110"></p><div id="list110"></div><div id="preview110"></div><small>La sauvegarde JSON contient les références uniquement. « Retirer » conserve le fichier. La suppression Drive est définitive.</small>')
   const msg=$('msg110'),drop=$('drop110'),box=$('box')
+  if(draft){
+   $('flow2').removeAttribute('style')
+   $('list110').insertAdjacentHTML('beforebegin','<small>Les pièces sont enregistrées immédiatement, même si tu annules ensuite les modifications de la tâche.</small>')
+   $('now2').hidden=true
+   box.querySelector('button').textContent='Retour'
+   box.querySelector('button').setAttribute('aria-label','Retour à la tâche')
+   box.addEventListener('close',()=>{
+    inside=false
+    if(!lists.some(l=>l.tasks.includes(t)))return
+    box.replaceChildren(...draft);box.showModal();box.scrollTop=scroll
+    $('taskPieces').textContent='📎 Pièces jointes · '+entries(t).length
+   },{once:true})
+  }
   const active=()=>msg.isConnected&&box.open&&lists.some(l=>l.tasks.includes(t))
   const report=v=>msg.textContent=v
   const flow=$('state2'),now=$('now2')
@@ -943,7 +1010,7 @@ const Pieces=(()=>{
    if(updated)render()
   }
   flow.textContent=isCloud()?(native?statusText:$('feedback').textContent):''
-  now.disabled=working()
+  now.disabled=working();if(draft&&isCloud())flow.textContent='Envoi à la fermeture de la fiche de tâche.'
   function saveFile(k,a){if(!active())throw Error('Tâche fermée');change(()=>{t.files??={};t.files[k]=a});render()}
   async function act(fn){
    if(busy)return
@@ -960,7 +1027,7 @@ const Pieces=(()=>{
     await store('put',a.hash,f)
     saveFile('att_'+rand(),a);count++
    }
-   report(count?count+' ajout(s) sur cet appareil':'Déjà présent');if(isCloud())flow.textContent='Envoi programmé…'
+   report(count?count+' ajout(s) sur cet appareil':'Déjà présent');if(isCloud())flow.textContent=draft?'Envoi après fermeture de la fiche.':'Envoi programmé…'
   })}
   if(phone){
    const b=document.createElement('button');b.textContent='Prendre une photo'
@@ -1029,7 +1096,144 @@ const Pieces=(()=>{
   }
   render()
  }
- return {pause,status,receive:f=>receiver?.(f),fields,read,button,open,flush,clearCache:()=>store('clear')}
+ function popup(id,title,html){
+  const d=document.createElement('dialog');d.id=id
+  d.innerHTML='<h2>'+title+'</h2>'+html+'<p role="status"></p><button class="stop3">Annuler</button>'
+  d.querySelector('.stop3').onclick=()=>d.close()
+  d.oncancel=e=>{if(d.inert)e.preventDefault()};d.onclose=()=>d.remove()
+  document.body.append(d);d.showModal();return d
+ }
+ function remove(tasks,finish){
+  const batch=tasks.flatMap(t=>entries(t).filter(([,a])=>!a.url).map(([k,a])=>({t,k,a})))
+  if(!batch.length)return finish()
+  if($('delete3'))return
+  const d=popup('delete3','Que faire des pièces jointes ?','<p>'+batch.length+' fichier(s). La tâche et les liens iront dans la corbeille locale.</p><button id="keep3" class="primary">Conserver avec la tâche</button><button id="erase3" class="red">Supprimer aussi les fichiers</button><small>La suppression des fichiers sur cet appareil et sur Drive est définitive. Les autres copies téléchargées restent en place.</small>')
+  const info=d.querySelector('p[role]')
+  $('keep3').onclick=()=>{d.close();finish()}
+  $('erase3').onclick=async()=>{
+   if(working()||busy){info.textContent='Synchronisation en cours. Réessaie ensuite.';return}
+   if(!confirm('Supprimer définitivement les fichiers joints, y compris sur Drive ? Aucune restauration possible pour ces fichiers.'))return
+   let removed=0
+   try{
+    d.inert=true
+    for(const {t,k,a} of batch){
+     if(!a.id||t.files[k]===null)continue
+     info.textContent='Contrôle et suppression de '+a.name
+     await erase(valid(a),t,k,()=>d.open&&lists.some(l=>l.tasks.includes(t)))
+     // Ne modifier les références locales qu’après confirmation de Drive.
+     removed++
+    }
+   }catch(e){
+    for(const {t,k} of batch.filter(x=>x.a.id).slice(0,removed))t.files[k]=null
+    if(removed){undoState=null;save();draw();$('erase3').disabled=true}
+    info.textContent=removed+' fichier(s) supprimé(s). Tâche conservée. '+e.message
+    return
+   }finally{d.inert=false}
+   for(const {t,k} of batch)t.files[k]=null
+   d.close();finish()
+   for(const {a} of batch)try{await forgetBytes(a)}catch{note('Nettoyage local à reprendre dans Options.')}
+  }
+ }
+ const binName=/^piece-[a-f0-9]{32}\.bin$/
+ function protectedFiles(records){
+  const ids=new Set(),hashes=new Set()
+  function protect(a){if(a&&!a.url){if(a.id)ids.add(a.id);hashes.add(a.hash)}}
+  for(const l of [...lists,...trash,...(undoState?.lists||[]),...(undoState?.trash||[])])for(const t of l.tasks)for(const [,a] of entries(t))protect(a)
+  for(const [id,r] of Object.entries(records))if(id.startsWith('T')&&r.alive?.[2])for(const a of Object.values(read(r)))protect(a)
+  return {ids,hashes}
+ }
+ async function scan(){
+  if(!isCloud())return {records:{},files:[]}
+  if(!native)return personalDrive.scan()
+  if(cloud.dirty||running)throw Error('Synchronise les listes avant le nettoyage.')
+  await drive('session')
+  if(!cloud.folder||(await drive('about')).user?.permissionId!==cloud.folder)throw Error('Compte différent.')
+  const files=[],records={},pages=new Set()
+  let page=''
+  do{
+   if(pages.has(page)||pages.size>=50)throw Error('Inventaire Drive incomplet.')
+   pages.add(page)
+   const result=await drive('scan:'+page)
+   if(result.incompleteSearch||!Array.isArray(result.files))throw Error('Lecture Drive incomplète.')
+   files.push(...result.files);page=result.nextPageToken
+  }while(page)
+  for(const f of files)if(/^clip-[a-f0-9]{32}\.json$/.test(f.name))combine(records,await drive('get:'+f.id))
+  return {files,records}
+ }
+ function checkRemote(records){
+  if(isCloud()&&!Object.keys(records).some(k=>k.startsWith('L')&&records[k].alive?.[2]))throw Error('Aucune liste Drive active confirmée.')
+ }
+ function safeMeta(m){
+  return driveId.test(m.id)&&binName.test(m.name)&&m.spaces?.includes('appDataFolder')&&Number(m.size)>0&&Number(m.size)<=limit&&/^[a-f0-9]{64}$/.test(m.sha256Checksum)
+ }
+ async function candidates(){
+  const {files,records}=await scan();checkRemote(records)
+  const {ids,hashes}=protectedFiles(records)
+  const rows=[]
+  for(const f of files)if(safeMeta(f)&&!ids.has(f.id)&&!hashes.has(f.sha256Checksum)&&Date.parse(f.createdTime)<Date.now()-604800000)
+   rows.push({id:f.id,hash:f.sha256Checksum,size:+f.size,name:f.name,caption:'Drive · '+new Date(f.createdTime).toLocaleDateString('fr-BE')+' · '+f.name.slice(6,16)})
+  for(const hash of await store('getAllKeys'))if(/^[a-f0-9]{64}$/.test(hash)&&!hashes.has(hash)){
+   const size=(await store('get',hash))?.size
+   if(size)rows.push({hash,size,caption:'Cet appareil · '+hash.slice(0,10)})
+  }
+  return rows
+ }
+ async function purgeOne(a){
+  const {files,records}=await scan()
+  function guard(rs,m){
+   checkRemote(rs)
+   const {ids,hashes}=protectedFiles(rs)
+   if(hashes.has(a.hash)||a.id&&ids.has(a.id))throw Error('Fichier à nouveau utilisé.')
+   if(a.id&&(!safeMeta(m)||m.id!==a.id||m.name!==a.name||m.sha256Checksum!==a.hash||+m.size!==a.size))throw Error('Identité non confirmée.')
+  }
+  const m=files.find(f=>f.id===a.id)
+  if(a.id&&!(Date.parse(m?.createdTime)<Date.now()-604800000))throw Error('Fichier récent ou absent.')
+  guard(records,m)
+  if(!a.id)return store('delete',a.hash)
+  if(!native)return personalDrive.erase(a,guard)
+  guard(records,await drive('meta2:'+a.id))
+  await drive('erase2:'+a.id)
+ }
+ async function clean(){
+  if($('clean3'))return
+  const d=popup('clean3','Fichiers orphelins','<p>Synchronise tous tes appareils avant de continuer. Les fichiers des tâches actives et de la corbeille de cet appareil sont protégés. Les autres corbeilles hors ligne restent invisibles.</p><small>Drive · délai de sécurité de 7 jours après création. Les noms d’origine ne sont pas toujours disponibles.</small><section id="rows3" style="display:block"></section><b id="total3"></b><br><button class="red" id="purge3" disabled>Supprimer la sélection</button>')
+  const info=d.querySelector('p[role]'),list=$('rows3'),btn=$('purge3'),total=$('total3')
+  info.textContent='Inventaire en cours…'
+  const size=n=>n>=1048576?(n/1048576).toFixed(2)+' Mio':Math.ceil(n/1024)+' Kio'
+  try{
+   if(working()||busy)throw Error('Attends la fin de la synchronisation.')
+   const rows=await candidates()
+   if(!d.open)return
+   const selected=()=>rows.filter(r=>r.input.checked&&!r.input.disabled)
+   function tally(){
+    const a=selected();btn.disabled=!a.length
+    total.textContent=a.length+' sélectionné(s) · '+size(a.reduce((n,r)=>n+r.size,0))
+   }
+   for(const r of rows){
+    const l=document.createElement('label')
+    r.input=document.createElement('input');r.input.type='checkbox';r.input.onchange=tally
+    l.append(r.input,r.caption+' · '+size(r.size));list.append(l)
+   }
+   info.textContent=rows.length?rows.length+' fichier(s) sans référence détectée.':'Aucun fichier à nettoyer.'
+   tally()
+   btn.onclick=async()=>{
+    const chosen=selected()
+    if(!chosen.length||!confirm('Effacer définitivement '+chosen.length+' fichier(s) sélectionné(s) ? Cette opération ne peut pas être annulée.'))return
+    d.inert=true
+    let n=0
+    try{
+     for(const r of chosen){
+      info.textContent='Nouvelle vérification · '+(n+1)+' / '+chosen.length
+      await purgeOne(r);r.input.checked=false;r.input.disabled=true;r.input.parentNode.remove();n++
+     }
+     info.textContent=n+' fichier(s) supprimé(s).'
+    }catch(e){info.textContent=n+' suppression(s) confirmée(s). Arrêt · '+e.message}
+    finally{d.inert=false;tally();d.querySelector('.stop3').textContent='Fermer'}
+   }
+  }catch(e){info.textContent='Nettoyage suspendu · '+e.message}
+ }
+
+ return {clean,remove,entries,pause,status,receive:f=>receiver?.(f),fields,read,button,open,flush,clearCache:()=>store('clear')}
 })()
 
 // FILES END

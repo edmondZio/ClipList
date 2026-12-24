@@ -220,7 +220,13 @@ const personalDrive=(()=>{
   const deleted=await fetch(url,{...opt,method:'DELETE'})
   if(!deleted.ok)throw Error('Suppression refusée · '+deleted.status)
  }
- return {start,plan,transfer,erase,refresh:login,working:()=>busy}
+ async function scan(){
+  if(!live()||!webState||busy||block||failed||dirty())throw Error('Actualise les listes avec Google avant le nettoyage.')
+  const files=[]
+  const {records}=await driveRead(token,AbortSignal.timeout(60000),()=>{},webState.account,files)
+  return {files,records}
+ }
+ return {scan,start,plan,transfer,erase,refresh:login,working:()=>busy}
 })()
 function personalStart(){personalDrive.start()}
 function planSync(){personalDrive.plan()}
