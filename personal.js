@@ -122,7 +122,7 @@ const personalDrive=(()=>{
   if(block&&!discard)return feedback('Conflit · Utilise Résoudre.')
   busy=true;Pieces.status('Synchronisation…');feedback('Synchronisation…');controls();clearTimeout(timer)
   const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),60000)
-  let delay=90000
+  let delay=Date.now()-interaction13>1800000?300000:90000
   try{
    await queue
    let rev=revision
@@ -143,7 +143,7 @@ const personalDrive=(()=>{
     if(modified){
      if(!navigator.locks)throw Error('Écriture indisponible sur ce navigateur sans verrou inter-onglets.')
      validate(out)
-     document.querySelector('main').inert=true;document.querySelector('header').inert=true
+     document.querySelector('main').inert=true;document.querySelector('header').inert=true;$('tools13').inert=true
      feedback('Envoi à Google Drive…')
      file=await publish(data,out,abort.signal)
      records=out
@@ -163,7 +163,7 @@ const personalDrive=(()=>{
    if(e.message.startsWith('401')||e.message.startsWith('Compte différent'))token=''
    feedback(e.name==='AbortError'||e.name==='TypeError'?'Réseau ou données indisponibles · Copie locale conservée.':e.message)
   }finally{
-   clearTimeout(timeout);document.querySelector('main').inert=false;document.querySelector('header').inert=false
+   clearTimeout(timeout);document.querySelector('main').inert=false;document.querySelector('header').inert=false;$('tools13').inert=false
    busy=false;controls();Pieces.status($('feedback').textContent,true);schedule(delay)
   }
  }
