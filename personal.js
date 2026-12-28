@@ -15,7 +15,7 @@ const personalDrive=(()=>{
   $('update').textContent=live()?'Actualiser':webState?'Reconnecter':'Se connecter'
   $('forget').hidden=!webState
   $('personalBar').hidden=false
-  for(const el of document.querySelectorAll('header,main'))el.hidden=!webState
+  for(const el of document.querySelectorAll('header,main,#tools13'))el.hidden=!webState
  }
  function prepare(){
   if(loading||window.google?.accounts?.oauth2)return
@@ -171,7 +171,7 @@ const personalDrive=(()=>{
   if(busy||failed)return
   if(dirty()){feedback('Modifications non envoyées. Exporte-les avant de déconnecter.');backup();if(!confirm('Une copie a été proposée. Abandonner les modifications Web non envoyées ?'))return}
   if(!confirm('Retirer les listes Google de ce navigateur ? Les listes Drive et locales restent intactes.'))return
-  clearTimeout(timer);token='';activeSession=false;await queue;await Pieces.clearCache()
+  document.querySelector('main').hidden=true;$('tools13').hidden=true;clearTimeout(timer);token='';activeSession=false;await queue;await Pieces.clearCache()
   const tx=db.transaction('states','readwrite');tx.objectStore('states').clear()
   tx.oncomplete=()=>location.replace('./');tx.onabort=()=>location.reload()
  }

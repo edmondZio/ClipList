@@ -95,7 +95,7 @@ async function open19(){
    channel.onmessage=e=>{if(e.data>revision)error19('Une autre fenêtre a enregistré des changements.')}
   }
  }
- draw();activeSession=true
+ draw();activeSession=true;document.querySelector('main').hidden=false
  $('waiting19').close()
  status19(temporary?'Session temporaire · en mémoire':personal?'Espace Google personnel':'Stockage local · cet appareil')
  if(personal)personalStart()

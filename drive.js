@@ -49,7 +49,7 @@ function draw(){
  const q=$('search').value.trim().toLowerCase()
  let finished=false
  for(const t of [...l.tasks].sort((a,b)=>Number(a.done)-Number(b.done))){
-  if(![t.text,t.source||'',t.aisle||'',...t.steps.map(s=>s.text)].join(' ').toLowerCase().includes(q))continue
+  if(![t.text,t.note,t.source||'',t.aisle||'',...t.steps.map(s=>s.text)].join(' ').toLowerCase().includes(q))continue
   if(t.done&&!finished){finished=true;$('rows').append(element('small','TERMINÉES'))}
   const row=element('section','');row.className='task'
   const body=element('div','');body.className='grow'
@@ -60,9 +60,10 @@ function draw(){
   const checked=t.steps.filter(s=>s.done).length
   const meta=[t.source,t.priority?'★ Prioritaire':'',t.aisle,dateLabel,hour,t.rule?'↻ Récurrente':'',t.steps.length?checked+'/'+t.steps.length+' · '+Math.round(100*checked/t.steps.length)+' %':''].filter(Boolean)
   if(meta.length){const line=element('small',meta.join(' · '));if(!t.done&&date&&date<today)line.className='late';body.append(line)}
+  if(t.note){let detail=element('details','');detail.append(element('summary','Note'),element('pre',t.note));body.append(detail)}
   if(t.steps.length){
    const ul=element('ul','')
-   for(const s of t.steps)ul.append(element('li',(s.done?'✓ ':'○ ')+s.text))
+   for(const s of t.steps)ul.append(element('li',(s.done?'✓ ':'○ ')+s.text+(s.note?' · '+s.note:'')))
    body.append(ul)
   }
   $('rows').append(row)
@@ -86,9 +87,9 @@ function project(records){
    if(s===null)continue
    if(typeof s.text!=='string'||typeof s.done!=='boolean')throw Error('Sous-tâche invalide.')
    if(rule&&s.slot&&s.slot!==due)s.done=false
-   if(s.text)steps.push(s)
+   if(s.text)steps.push({...s,note:r['sn_'+k.slice(4)]?.[2]})
   }
-  map.get(parent).tasks.push({id,pos:r.pos[2],text:r.text[2],done:steps.length?steps.every(s=>s.done):r.done[2],steps,due,rule,priority:r.priority?.[2],aisle:r.aisle?.[2]})
+  map.get(parent).tasks.push({id,pos:r.pos[2],text:r.text[2],note:r.note?.[2],done:steps.length?steps.every(s=>s.done):r.done[2],steps,due,rule,priority:r.priority?.[2],aisle:r.aisle?.[2]})
  }
  for(const l of map.values())l.tasks.sort((a,b)=>a.pos-b.pos||a.id.localeCompare(b.id))
  return [...map.values()]
