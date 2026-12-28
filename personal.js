@@ -42,10 +42,21 @@ const personalDrive=(()=>{
     }}).requestAccessToken()
   }catch{denied()}
  }
- function conflict(){
+ // Compare user data independently of field order and replica clocks.
+ function changed(k,r,prior){
+  const v=r?.[k]?.[2],u=prior?.[k]?.[2]
+  return (v??'')!==(u??'')
+ }
+ function different(r,prior){
+  return !r||!prior||[...new Set([...Object.keys(r),...Object.keys(prior)])].some(k=>changed(k,r,prior))
+ }
+ function conflict(id,k){
+  const item=flat(lists)[id]||webState.base[id]
+  const label=item?.text||item?.name||'Élément'
+  const field=({pos:'ordre',parent:'liste',due:'échéance',text:'titre',name:'nom',done:'case cochée',note:'note',rule:'récurrence',lead:'rappel',anchor:'date de référence',sound:'son',alive:'suppression ou restauration'})[k]||(/^(sub_|sn_)/.test(k)?'sous-tâche':k?.startsWith('att_')?'pièce jointe':'modification simultanée')
   block=true
   $('resolve05').hidden=false
-  throw Error('Conflit · Envoi suspendu. Exporte ta copie avant de reprendre Drive.')
+  throw Error('Conflit · '+label.slice(0,65)+' · '+field+'. Envoi suspendu. Actualiser réessaie sans effacer. Résoudre propose de remplacer toute la copie Web.')
  }
  function mergeChanges(remote){
   const base=webState.base,now=flat(lists),old=webState.records
@@ -57,28 +68,29 @@ const personalDrive=(()=>{
   for(const id of new Set([...Object.keys(base),...Object.keys(now)])){
    const a=base[id],b=now[id],r=remote[id],prior=old[id]
    if(eq(a,b))continue
-   if(a&&prior&&!r)conflict()
+   if(a&&prior&&!r)conflict(id,'alive')
    if(!b){
     if(!r||!r.alive[2])continue
-    if(!eq(prior,r))conflict()
+    if(different(r,prior))conflict(id,'alive')
     set(out[id],'alive',false);continue
    }
-   if(a&&prior&&prior.alive[2]&&!r?.alive[2])conflict()
-   if(!a&&r?.alive[2]&&!prior)conflict()
-   if(r&&prior&&a&&((b.parent!==a.parent&&r.pos?.[2]!==prior.pos?.[2])||(b.pos!==a.pos&&r.parent?.[2]!==prior.parent?.[2])))conflict()
+   if(a&&prior&&prior.alive[2]&&!r?.alive[2])conflict(id,'alive')
+   if(!a&&r?.alive[2]&&!prior)conflict(id,'alive')
+   if(r&&prior&&a&&((b.parent!==a.parent&&r.pos?.[2]!==prior.pos?.[2])||(b.pos!==a.pos&&r.parent?.[2]!==prior.parent?.[2])))conflict(id,'pos')
    const row=out[id]??={}
-   if(!a&&prior&&!eq(prior,r))conflict()
+   if(!a&&prior&&different(r,prior))conflict(id,'alive')
    set(row,'alive',true)
    const edits=Object.keys(b).filter(k=>!a||a[k]!==b[k])
    const related=k=>['due','rule','anchor','done','lead','sound'].includes(k)||k.startsWith('sub_')
-   if(r&&prior&&edits.some(related)&&Object.keys(r).some(k=>related(k)&&r[k][2]!==prior[k]?.[2]&&r[k][2]!==b[k]&&(!k.startsWith('sub_')||edits.some(e=>!e.startsWith('sub_')))))conflict()
+   const linked=r&&prior&&edits.some(related)&&Object.keys(r).find(k=>related(k)&&changed(k,r,prior)&&r[k][2]!==b[k]&&(!k.startsWith('sub_')||edits.some(e=>!e.startsWith('sub_'))))
+   if(linked)conflict(id,linked)
    for(const k of edits){
-    if(a&&r&&r[k]?.[2]!==prior?.[k]?.[2]&&r[k]?.[2]!==b[k])conflict()
+    if(a&&r&&changed(k,r,prior)&&r[k]?.[2]!==b[k])conflict(id,k)
     if(b[k]!==''||row[k])set(row,k,b[k])
    }
-   if(id.startsWith('T')&&remote['L'+b.parent]?.alive[2]===false&&base['L'+b.parent])conflict()
+   if(id.startsWith('T')&&remote['L'+b.parent]?.alive[2]===false&&base['L'+b.parent])conflict(id,'alive')
   }
-  for(const [id,r] of Object.entries(out))if(id.startsWith('T')&&r.alive[2]&&!out['L'+r.parent[2]]?.alive[2])conflict()
+  for(const [id,r] of Object.entries(out))if(id.startsWith('T')&&r.alive[2]&&!out['L'+r.parent[2]]?.alive[2])conflict(id,'alive')
   return {out,modified}
  }
  function validate(records){
@@ -113,6 +125,7 @@ const personalDrive=(()=>{
  }
  function plan(){
   if(!webState)return
+  if(block)return
   if(dirty())feedback(live()?'Envoi en attente…':'Modifications locales · Reconnecte-toi pour envoyer.')
   schedule(dirty()?2200:90000)
  }
@@ -120,7 +133,7 @@ const personalDrive=(()=>{
   if(busy||failed||!personal)return
   if(!live()){controls();feedback('Reconnecte-toi pour synchroniser.');return}
   if(!manual&&(document.hidden||Pieces.pause()||dragging)){schedule(30000);return}
-  if(block&&!discard)return feedback('Conflit · Utilise Résoudre.')
+  if(block&&!discard&&!manual)return
   busy=true;Pieces.status('Synchronisation…');feedback('Synchronisation…');controls();clearTimeout(timer)
   const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),60000)
   let delay=Date.now()-interaction13>1800000?300000:90000
@@ -184,7 +197,7 @@ const personalDrive=(()=>{
   $('resolve05').onclick=()=>{
    if(!live()){login();return}
    backup()
-   if(confirm('Vérifie ton export avant de continuer. Remplacer la copie Web par Drive et abandonner les changements en conflit ?'))run(true,true)
+   if(confirm('Vérifie le JSON téléchargé (sans contenu des fichiers). Abandonner TOUTES les modifications Web non envoyées et reprendre Drive ? Annuler conserve ta copie.'))run(true,true)
   }
   controls();feedback(webState?webState.email+' · Copie hors ligne. Reconnecte-toi pour synchroniser.':'PC personnel · Les listes Google seront conservées sur cet appareil.')
   prepare()
