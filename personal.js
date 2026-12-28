@@ -89,7 +89,8 @@ const personalDrive=(()=>{
     if(Object.keys(row).some(k=>!Object.hasOwn(copy[id],k)))throw Error('Format non pris en charge.')
     if(id.startsWith('T')&&row.alive[2]&&!records['L'+row.parent[2]]?.alive[2])throw Error('Liste supprimée avec des tâches actives. Vérifie depuis le PC.')
    }
-   applyCloud(copy);check19(state())
+   // La corbeille locale peut contenir des tâches encore actives sur Drive avant fusion.
+   applyCloud(copy);check19({...state(),trash:[]})
   }finally{load(previous);undoState=undo;cloud.records=recordsBefore;draw()}
  }
  async function publish(result,records,signal){
@@ -153,6 +154,9 @@ const personalDrive=(()=>{
    if(first||discard||!eq(webState.records,records)){
     if(first||discard){trash=[];prefs={};agenda=false;lists=[];current={id:''}}
     applyCloud(records)
+    // En cas de restauration distante, garder la copie locale récupérable sans doublon.
+    const activeIds=new Set(lists.flatMap(l=>[l.id,...l.tasks.map(t=>t.id)]))
+    for(const l of trash)for(const item of [l,...l.tasks])if(activeIds.has(item.id))item.id=rand()
     webState={account:data.account,email:data.email,device:webState?.device||rand(),records,base:flat(lists),file}
     save19(true);await queue
    }

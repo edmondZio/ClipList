@@ -1,5 +1,5 @@
 const prefix='cliplist19:'+self.registration.scope+':'
-const cacheName=prefix+'b8fd938a96a1bae7'
+const cacheName=prefix+'e63a293e8217ca96'
 const resources=["transport.js", "personal.js", "index.html", "app.html", "manifest.webmanifest", "192.png", "512.png", "session.js", "offline.js"].map(f=>new URL(f,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(resources))))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
