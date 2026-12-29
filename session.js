@@ -23,7 +23,7 @@ function check19(s){
     assert(typeof t.steps==='object'&&!Array.isArray(t.steps))
     for(const [key,x] of Object.entries(t.steps)){
      assert(/^[\w.-]{1,120}$/.test(key)&&!(key in Object.prototype))
-     assert(x===null||text(x.text)&&typeof x.done==='boolean'&&(!x.slot||text(x.slot)))
+     assert(x===null||text(x.text)&&typeof x.done==='boolean'&&(!x.slot||text(x.slot))&&(x.due16==null||text(x.due16)&&Calendar18.valid(x.due16))&&(x.parent16==null||text(x.parent16)))
     }
    }
   }
