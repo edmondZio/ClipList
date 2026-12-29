@@ -58,7 +58,7 @@ function draw(){
   const [date,hour]=t.due.split('T')
   const dateLabel=date===today?'Aujourd’hui':date===day(1)?'Demain':date.split('-').reverse().join('/')
   const checked=t.steps.filter(s=>s.done).length
-  const meta=[t.source,t.priority?'★ Prioritaire':'',t.aisle,dateLabel,hour,t.rule?'↻ Récurrente':'',t.steps.length?checked+'/'+t.steps.length+' · '+Math.round(100*checked/t.steps.length)+' %':''].filter(Boolean)
+  const meta=[t.source,({yes:'★ Haute',p1:'P1 · Critique',p4:'P4 · Basse'})[t.priority]||'',t.tags19,t.aisle,dateLabel,hour,t.rule?'↻ Récurrente':'',t.steps.length?checked+'/'+t.steps.length+' · '+Math.round(100*checked/t.steps.length)+' %':''].filter(Boolean)
   if(meta.length){const line=element('small',meta.join(' · '));if(!t.done&&date&&date<today)line.className='late';body.append(line)}
   if(t.note){let detail=element('details','');detail.append(element('summary','Note'),element('pre',t.note));body.append(detail)}
   if(t.steps.length){
@@ -73,7 +73,7 @@ function draw(){
 
 function project(records){
  const map=new Map()
- for(const [id,r] of Object.entries(records))if(id.startsWith('L')&&r.alive[2])map.set(id.slice(1),{name:r.name[2],icon:r.icon?.[2],tint:r.tint?.[2],tasks:[]})
+ for(const [id,r] of Object.entries(records))if(id.startsWith('L')&&r.alive[2])map.set(id.slice(1),{archived19:r.archived19?.[2],name:r.name[2],icon:r.icon?.[2],tint:r.tint?.[2],tasks:[]})
  for(const [id,r] of Object.entries(records))if(id.startsWith('T')&&r.alive[2]){
   const parent=r.parent[2],due=r.due?.[2]||'',rule=r.rule?.[2]
   if(!map.has(parent)){
@@ -89,10 +89,10 @@ function project(records){
    if(rule&&s.slot&&s.slot!==due)s.done=false
    if(s.text)steps.push({...s,note:r['sn_'+k.slice(4)]?.[2]})
   }
-  map.get(parent).tasks.push({id,pos:r.pos[2],text:r.text[2],note:r.note?.[2],done:steps.length?steps.every(s=>s.done):r.done[2],steps,due,rule,priority:r.priority?.[2],aisle:r.aisle?.[2]})
+  map.get(parent).tasks.push({id,pos:r.pos[2],text:r.text[2],note:r.note?.[2],done:steps.length?steps.every(s=>s.done):r.done[2],steps,due,rule,tags19:r.tags19?.[2],priority:r.priority?.[2],aisle:r.aisle?.[2]})
  }
  for(const l of map.values())l.tasks.sort((a,b)=>a.pos-b.pos||a.id.localeCompare(b.id))
- return [...map.values()]
+ return [...map.values()].filter(l=>l.archived19!=="yes")
 }
 let cached='',until=0
 async function view(token,run){

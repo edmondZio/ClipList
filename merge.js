@@ -3,7 +3,7 @@ function combine(out,remote){
  for(let [id,fields] of Object.entries(remote.records)){
   if(!/^[LT][\w.-]{1,120}$/.test(id))throw Error('Identifiant invalide')
   let keys=id[0]==='L'?{alive:'boolean',name:'string'}:{alive:'boolean',parent:'string',text:'string',done:'boolean',pos:'number'}
-  let extra=id[0]==='L'?['icon','tint','order','rules','kind']:['note','due','aisle','priority','rule','anchor','lead','sound',...Object.keys(fields).filter(k=>/^att_[a-f0-9]{32}$/.test(k)||/^(?:sn_|sub_)[\w.-]{1,120}$/.test(k))]
+  let extra=id[0]==='L'?['icon','tint','order','rules','kind','archived19']:['note','due','aisle','priority','tags19','rule','anchor','lead','sound',...Object.keys(fields).filter(k=>/^att_[a-f0-9]{32}$/.test(k)||/^(?:sn_|sub_)[\w.-]{1,120}$/.test(k))]
   for(let k of extra)if(fields[k])keys[k]='string'
   let row=out[id]??={}
   for(let [k,type] of Object.entries(keys)){
