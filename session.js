@@ -16,14 +16,14 @@ function check19(s){
   for(const key of ['icon','kind','tint','order','rules','group'])assert(l[key]==null||text(l[key]))
   if(l.rules){const v=JSON.parse(l.rules);assert(v&&typeof v==='object'&&Object.values(v).every(text))}
   for(const t of l.tasks){
-   id(t.id);assert(text(t.text)&&typeof t.done==='boolean')
+   id(t.id);assert(Org23.valid(t.org23)&&(!t.org23||!Object.hasOwn(t.steps||{},Org23.slot)));assert(text(t.text)&&typeof t.done==='boolean')
    for(const k of ['due','rule','lead','sound','anchor','priority','aisle'])assert(t[k]==null||text(t[k]))
    for(const k of ['due','anchor'])if(t[k])assert(/^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/.test(t[k]))
    if(t.steps!=null){
     assert(typeof t.steps==='object'&&!Array.isArray(t.steps))
     for(const [key,x] of Object.entries(t.steps)){
      assert(/^[\w.-]{1,120}$/.test(key)&&!(key in Object.prototype))
-     assert(x===null||text(x.text)&&typeof x.done==='boolean'&&(!x.slot||text(x.slot))&&(x.due16==null||text(x.due16)&&Calendar18.valid(x.due16))&&(x.parent16==null||text(x.parent16)))
+     assert(x===null||Org23.valid(x?.org23)&&text(x.text)&&typeof x.done==='boolean'&&(!x.slot||text(x.slot))&&(x.due16==null||text(x.due16)&&Calendar18.valid(x.due16))&&(x.parent16==null||text(x.parent16)))
     }
    }
   }

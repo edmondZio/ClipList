@@ -53,7 +53,7 @@ const personalDrive=(()=>{
  function conflict(id,k){
   const item=flat(lists)[id]||webState.base[id]
   const label=item?.text||item?.name||'Élément'
-  const field=({pos:'ordre',parent:'liste',due:'échéance',text:'titre',name:'nom',done:'case cochée',note:'note',rule:'récurrence',lead:'rappel',anchor:'date de référence',sound:'son',alive:'suppression ou restauration'})[k]||(/^(sub_|sn_)/.test(k)?'sous-tâche':k?.startsWith('att_')?'pièce jointe':'modification simultanée')
+  const field=({pos:'ordre',parent:'liste',due:'échéance',text:'titre',name:'nom',done:'case cochée',note:'note',rule:'récurrence',lead:'rappel',anchor:'date de référence',sound:'son',alive:'suppression ou restauration'})[k]||(k==='sn_'+Org23.slot?'organisation':/^(sub_|sn_)/.test(k)?'sous-tâche':k?.startsWith('att_')?'pièce jointe':'modification simultanée')
   block=true
   $('resolve05').hidden=false
   throw Error('Conflit · '+label.slice(0,65)+' · '+field+'. Envoi suspendu. Actualiser réessaie sans effacer. Résoudre propose de remplacer toute la copie Web.')
