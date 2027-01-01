@@ -289,6 +289,59 @@ footer#webfoot{position:static}
 #box #single24{padding:8px;min-height:42px}
 #box #many24 summary{font-weight:600}
 @media(max-width:370px){#box #many24{margin-left:0}#box #many24 summary{padding-inline:4px}}
+#strip26{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px}
+#strip26 button{flex:none;max-width:170px;padding:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+#strip26 canvas{display:block;width:144px;height:104px;object-fit:contain;margin-bottom:5px;border-radius:8px}
+.today26{position:sticky;top:0;z-index:2;background:var(--paper);padding-bottom:6px}
+.today26 button{background:var(--wash);font-weight:bold;text-align:left}
+body.contrast26{--line:#4b7770}
+body.dark.contrast26{--line:#9cc8be}
+:focus-visible{outline:3px solid #218878;outline-offset:2px}
+.dark :focus-visible{outline-color:#cdf978}
+.simple26 .secondary24,.simple26 .entry .star{font-size:.9em}
+.simple26 .preview20{display:none!important}
+#history26{max-width:100%}
+@media(max-width:730px){
+body:not(.compact):not(.big) #tools13{grid-template-columns:.79fr 1.21fr 1.19fr .89fr 1.14fr .65fr;gap:0}
+body #tools13 button{font-size:clamp(10px,2.95vw,12px);white-space:nowrap;letter-spacing:-.25px}
+}
+.matrixRow26{display:flex;align-items:center;border-top:1px solid var(--line);gap:3px}
+.matrixRow26 .line23{min-width:0;flex:1;background:transparent;border:0}
+.matrixRow26 .line23:hover{background:var(--wash)}
+.matrixRow26 button:not(.line23){padding:4px 7px;min-width:32px;min-height:44px}
+.grip26{touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+.over26,.moving26{outline:3px solid #54ac87;outline-offset:-3px;background:var(--wash)!important}
+.head26{background:var(--paper);min-height:40px;position:sticky;top:0;z-index:1;flex-wrap:wrap}
+.head26 button{padding:5px;font-size:13px;min-height:36px}
+.head26 h3{min-width:88px;margin:0}
+.choose26{width:min(380px,94vw);overflow-wrap:anywhere}
+.choose26 button,.choose26 input{display:block;width:100%;margin-block:6px;min-height:44px}
+.feedback26{grid-column:1/-1;justify-content:space-between;background:var(--wash);padding:4px 10px;border-radius:12px}
+.matrix23.max26{grid-template-columns:1fr}
+#hub13 .pool26 summary{padding:10px;font-weight:650;cursor:pointer}
+#hub13 .grid13 .load26{font-size:11px;font-weight:650;color:inherit}
+#hub13 .grid13{position:sticky;top:0;z-index:1;background:var(--paper);padding-block:4px}
+@media(max-height:700px){#hub13 .grid13{position:static}}
+@media(min-width:730px){
+ #box:has(.matrix23){width:min(1100px,96vw)}
+ .matrix23 .group23{height:clamp(170px,calc(44dvh - 135px),480px);overflow:auto;padding-top:0}
+ .matrix23.max26 .group23{height:calc(80dvh - 150px)}
+ #board23:has(.matrix23) .grid23{margin:5px 0}
+ #board23:has(.matrix23){padding:0}
+}
+#extras26{margin:8px 0;padding:8px;background:var(--wash);border-radius:12px}
+#extras26 summary{font-weight:600;cursor:pointer}
+#extras26 .row{min-height:40px}
+@media(min-width:731px){#nav{display:flex;flex-direction:column}#nav button{flex:none}}
+.matrixRow26.child26{border-left:2px solid var(--line);padding-left:6px}
+#welcome26:not([hidden]){display:flex;align-items:center;margin-top:8px;gap:4px}
+#welcome26 button:first-child{flex:1;background:var(--wash);color:var(--ink)}
+.compact #welcome26,.big #welcome26{display:none!important}
+@media(max-width:500px){
+ #board23:has(.matrix23) .grid23{grid-template-columns:1fr;gap:4px;margin-top:5px}
+ #board23:has(.matrix23) .grid23 label{display:flex;align-items:center;gap:8px}
+ #board23:has(.matrix23) .grid23 select{flex:1}
+}
 /* ENDLOOK */
 #bar19{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px}#bar19 button{font-size:14px;padding:6px 12px}dialog a{color:inherit}dialog::backdrop{background:#10241eda}
 .choice{display:block;text-decoration:none;padding:14px;border:1px solid var(--line);border-radius:12px;margin:17px 0 6px;font-weight:650}#choices .primary{color:#18342a}#personalBar:not([hidden]){display:flex;gap:6px;align-items:center;flex-wrap:wrap}#feedback{flex:1;min-width:120px;overflow-wrap:anywhere;font-size:14px}#personalBar button{font-size:13px}#bar19{flex-wrap:wrap}#storage19{flex:1;min-width:120px}footer#webfoot{font-size:12px;color:var(--mut);margin:32px 0}
